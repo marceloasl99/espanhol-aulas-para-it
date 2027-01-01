@@ -1,222 +1,149 @@
-# 🇦🇷🇪🇸 Espanhol em Áudio para IT/OT
+<a name="top"></a>
 
-Curso aberto de espanhol em áudio para brasileiros, em **120 aulas** (~35 horas
-de áudio), do básico ao profissional. O foco é o **espanhol da Argentina**
-(80%, *voseo* e pronúncia rioplatense), com contrastes com a **Espanha** (20%),
-aplicado ao dia a dia de tecnologia, automação industrial (OT), redes e
-cibersegurança.
+<p align="center">
+  <b>Português</b> · <a href="#english-version">English</a>
+</p>
 
-Cada aula traz um áudio de 15 a 20 minutos — feito para ouvir no ônibus, sem
-precisar olhar para a tela — e uma folha de resumo de 1 página pronta para
-revisar em 2 minutos ou salvar em PDF.
+<p align="center">
+  <strong>🇦🇷🇪🇸 Espanhol em Áudio para IT/OT</strong><br/>
+  Curso aberto e gratuito de espanhol para brasileiros, em <b>120 aulas (~30,5 horas de áudio)</b>.<br/>
+  Foco no <b>espanhol da Argentina (80%)</b> com contrastes da <b>Espanha (20%)</b>, aplicado a TI, automação industrial, redes e cibersegurança.
+</p>
 
-**▶️ Site do curso:** <https://marceloasl99.github.io/espanhol-aulas-para-it/>
+<p align="center">
+  <a href="https://marceloasl99.github.io/espanhol-aulas-para-it/"><img src="https://img.shields.io/badge/▶️%20Abrir%20o%20Curso-GitHub%20Pages-0f2742?style=for-the-badge" alt="Abrir o curso" /></a>
+  &nbsp;
+  <a href="https://github.com/marceloasl99/espanhol-aulas-para-it/releases/tag/audios-v1"><img src="https://img.shields.io/badge/🎧%20Baixar%20Áudios-120%20MP3s-f6b40e?style=for-the-badge" alt="Baixar áudios" /></a>
+</p>
 
-## Situação atual
+<p align="center">
+  <img src="https://img.shields.io/badge/Aulas-120%20(30%2C5h)-1f9d6e" alt="120 aulas" />
+  <img src="https://img.shields.io/badge/Narradora-Kokoro%20(pf__dora)-2563eb" alt="Kokoro" />
+  <img src="https://img.shields.io/badge/Espanhol-Qwen3--TTS%201.7B-6d28d9" alt="Qwen3-TTS" />
+  <img src="https://img.shields.io/badge/Conferência-Whisper%20large--v3--turbo-0d9488" alt="Whisper" />
+  <img src="https://img.shields.io/badge/GPU-Kaggle%20T4%20×2-20beff?logo=kaggle&logoColor=white" alt="Kaggle" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licença-MIT-181717" alt="Licença MIT" /></a>
+</p>
+
+> ⚠️ **Sobre as vozes e revisão.** As 4 vozes são geradas por computador (Kokoro e Qwen3-TTS) e conferidas automaticamente com Whisper (média de 98–100% de fidelidade ao roteiro). Ainda assim, nenhum falante nativo revisou o curso inteiro: correções são muito bem-vindas via *issue* ou *pull request*.
+
+---
+
+## 📑 Sumário
+
+- [Situação atual](#-situação-atual)
+- [Como o curso funciona](#-como-o-curso-funciona)
+- [Como usar o site](#-como-usar-o-site)
+- [Estrutura do repositório](#-estrutura-do-repositório)
+- [Como rodar localmente](#-como-rodar-localmente)
+- [Como este projeto foi feito](#-como-este-projeto-foi-feito)
+- [Scripts principais](#-scripts-principais)
+- [Hospedagem dos áudios](#-hospedagem-dos-áudios)
+- [Licença](#-licença)
+- [English version (recolhido)](#-english-version)
+
+Documentos: [Grade (120 aulas)](PLANO_CURSO.md) · [Guia de estilo](docs/GUIA_DE_ESTILO.md) · [Guia de áudio](docs/AUDIO.md) · [Decisões](docs/DECISOES.md) · [Registro de conteúdo](docs/REGISTRO_DE_CONTEUDO.md) · [Revisão](docs/REVISAO.md)
+
+---
+
+## ✅ Situação atual
 
 | Parte | Situação |
 | :--- | :--- |
 | Grade das 120 aulas | Pronta ([`PLANO_CURSO.md`](PLANO_CURSO.md)) |
-| Roteiro e teoria das 120 aulas | Prontos e conferidos pelo validador |
+| Roteiro e teoria (1 pág.) das 120 aulas | Prontos e validados (0 erros, 0 avisos) |
 | Site com player e teoria | Pronto, responsivo para celular e modo escuro |
 | Vozes (Dora, Lucía, Martín, Diego) | Aprovadas pelo ouvido (Kokoro + Qwen3-TTS) |
-| Gerador de áudio | Pronto ([`tools/audio.py`](tools/audio.py)) + scripts Kaggle ([`colab/kaggle/`](colab/kaggle/)) |
-| Áudios das 120 aulas | **120 / 120 prontos** (~1,6 GB em MP3 local; hospedagem externa via Internet Archive ou GitHub Releases — [`docs/AUDIO.md`](docs/AUDIO.md)) |
-| Revisão por falante nativo | A fazer. As dúvidas em aberto estão em [`docs/REVISAO.md`](docs/REVISAO.md) |
+| Áudios das 120 aulas | **120 / 120 prontos** (~1,63 GB, **30,46 h**, 128 kbps mono) |
+| Publicação dos áudios | **GitHub Releases (`audios-v1`)** ativo + fallback automático para **Internet Archive** |
+| Revisão por falante nativo | Em aberto ([`docs/REVISAO.md`](docs/REVISAO.md)) |
 
-Enquanto o áudio de uma aula não existe, o site mostra "Áudio em breve" e a
-aula pode ser estudada pelo roteiro e pela teoria.
+---
 
-As 3 aulas-piloto (001, 051 e 091) foram escritas à mão. As outras 117 foram
-escritas por um modelo de linguagem, a partir do guia de estilo e da grade, e
-cada uma passou por uma revisão independente de espanhol e de didática. Ainda
-assim, nenhum falante nativo leu o curso: correções são bem-vindas.
+## 🎯 Como o curso funciona
 
-## Como o curso funciona
+- **Fase 1, Básico (aulas 001 a 050):** pronúncia, gramática de base e situações do dia a dia. Explicação em português.
+- **Fase 2, Intermediário (aulas 051 a 090):** tempos verbais, subjuntivo, espanhol real da Argentina e da Espanha e comunicação no trabalho. Explicação mista.
+- **Fase 3, Avançado IT/OT (aulas 091 a 120):** redes industriais, cibersegurança, IA e liderança. Quase tudo em espanhol.
 
-- **Fase 1, Básico (aulas 001 a 050):** pronúncia, gramática de base e situações
-  do dia a dia. Explicação em português.
-- **Fase 2, Intermediário (aulas 051 a 090):** tempos verbais, subjuntivo,
-  espanhol real da Argentina e da Espanha e comunicação no trabalho. Explicação
-  mista.
-- **Fase 3, Avançado IT/OT (aulas 091 a 120):** redes industriais,
-  cibersegurança, IA e liderança. Quase tudo em espanhol.
+Toda aula tem sempre os mesmos **5 blocos**: conceito do dia, exemplos e contraste Argentina vs. Espanha, diálogo, treino ativo (repetir em voz alta) e desafio rápido. O áudio usa sempre as mesmas 4 vozes:
 
-Toda aula tem os mesmos 5 blocos: conceito do dia, exemplos e contraste
-Argentina e Espanha, diálogo, treino ativo (repetir em voz alta) e desafio
-rápido. O áudio usa sempre as mesmas 4 vozes, geradas por computador: a
-narradora brasileira (Dora), dois argentinos (Lucía e Martín) e um espanhol
-(Diego).
+| Personagem | Papel | Origem / Motor |
+| :--- | :--- | :--- |
+| **Dora** | Narradora (português do Brasil) | [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) `pf_dora` |
+| **Lucía** | Espanhol da Argentina (Buenos Aires) | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) `1.7B-Base` |
+| **Martín** | Espanhol da Argentina (Rosario) | Qwen3-TTS `1.7B-Base` |
+| **Diego** | Espanhol da Espanha (Madri) | Qwen3-TTS `1.7B-Base` |
 
-Os níveis (A1 a C1) indicam o nível do conteúdo de cada fase. As 120 aulas
-somam cerca de 35 horas de áudio: são uma base guiada, e chegar de fato a
-esses níveis pede prática fora do curso.
+---
 
-## Como usar o site
+## 📱 Como usar o site
 
-1. Abra o site no celular. O botão no alto continua de onde você parou, e o
-   mapa das três fases leva direto a qualquer módulo.
-2. Ouça com o fone. Os botões do fone e a tela bloqueada controlam o áudio.
-3. Use os saltos de 15 segundos para repetir um trecho, e a velocidade
-   (0,85× a 1,5×) se precisar.
-4. Depois do áudio, abra o **Resumo (1 pág.)**. Ele também pode ser impresso
-   ou salvo em PDF.
-5. O site guarda no próprio aparelho onde você parou e quais aulas concluiu.
+1. Abra o site no celular ou computador: **<https://marceloasl99.github.io/espanhol-aulas-para-it/>**.
+2. O botão no topo continua exatamente de onde você parou; o mapa das 3 fases leva direto a qualquer módulo.
+3. Ouça com fone Bluetooth: botões do fone e tela bloqueada controlam o player (*Media Session API*).
+4. Use saltos de `−15s` / `+15s` para repetir trechos e velocidade de `0,85×` a `1,5×`.
+5. Abra **Resumo (1 pág.)** para revisar em 2 minutos ou imprimir/salvar em PDF (formato A4).
+6. Progresso, posição de cada áudio e preferências ficam salvos no próprio aparelho (`localStorage`).
 
-## O que há no repositório
+---
+
+## 📁 Estrutura do repositório
 
 ```text
-index.html, assets/   Site (HTML, CSS e JavaScript puros, sem dependências)
-aulas.json            Lista das 120 aulas, gerada por tools/curso.py
-config.json           Endereço onde ficam os áudios
-PLANO_CURSO.md        Grade das 120 aulas
-roteiros/             Roteiro de cada aula: tudo o que é falado no áudio
-apoio/                Teoria de cada aula, no máximo 1 página A4
-docs/                 Guia de estilo, guia de áudio, decisões, registro e revisão
-tools/curso.py        Conferência das aulas, lista do site e publicação dos áudios
-tools/audio.py        Geração do áudio das aulas a partir dos roteiros
-tools/requirements-audio.txt   Pacotes que o gerador de áudio pede
-vozes/qwen/           Gravação de referência de Lúcia, Martín e Diego
-colab/                Scripts para gerar no Kaggle e no Colab
+index.html, assets/          Site (HTML, CSS e JS puros, sem dependências)
+aulas.json                   Índice das 120 aulas, gerado por tools/curso.py
+config.json                  Endereços dos servidores de áudio (com fallback)
+PLANO_CURSO.md               Grade completa das 120 aulas
+roteiros/                    Roteiros completos (tudo o que é falado no áudio)
+apoio/                       Teoria de cada aula (máximo 1 página A4)
+docs/                        Guia de estilo, guia de áudio, decisões e revisão
+tools/curso.py               Validação, índice do site, preparo de envio e checagem online
+tools/audio.py               Pipeline de áudio (Kokoro, Qwen3-TTS, léxico, Whisper, MP3)
+vozes/qwen/                  Gravações de referência de Lucía, Martín e Diego
+colab/kaggle/                Scripts de geração distribuída no Kaggle (T4 ×2 / CPU)
+LICENSE                      Licença MIT
 ```
 
-| Documento | Para que serve |
-| :--- | :--- |
-| [`docs/GUIA_DE_ESTILO.md`](docs/GUIA_DE_ESTILO.md) | As regras para escrever uma aula: formato, vozes, tamanho e idiomas |
-| [`docs/AUDIO.md`](docs/AUDIO.md) | Passo a passo para gerar os áudios com o Qwen3-TTS, conferir e publicar |
-| [`docs/DECISOES.md`](docs/DECISOES.md) | O que foi decidido no projeto e por quê |
-| [`docs/REGISTRO_DE_CONTEUDO.md`](docs/REGISTRO_DE_CONTEUDO.md) | O que cada aula já ensinou, para manter a progressão |
-| [`docs/REVISAO.md`](docs/REVISAO.md) | Como as aulas foram revisadas e as dúvidas que ficaram para um falante nativo |
-| [`plano-do-curso-de-espanhol-para-it-ot.md`](plano-do-curso-de-espanhol-para-it-ot.md) | O plano original, guardado como referência |
+---
 
-## Como rodar no computador
+## 💻 Como rodar localmente
 
-É preciso ter Python 3. Na pasta do projeto:
+Com Python 3 na pasta do projeto:
 
 ```bash
 python -m http.server 8000
 ```
 
-Depois, abra <http://localhost:8000>. O site não funciona abrindo o
-`index.html` direto do disco, porque ele carrega as aulas por rede.
+Abra <http://localhost:8000>. *(O site precisa de servidor HTTP porque carrega `aulas.json` e os arquivos `.md` por `fetch`.)*
 
-## Como escrever ou corrigir uma aula
+---
 
-1. Leia o [`docs/GUIA_DE_ESTILO.md`](docs/GUIA_DE_ESTILO.md) e as aulas-piloto.
-2. Crie ou edite os dois arquivos da aula, em `roteiros/` e `apoio/`.
-3. Confira e atualize a lista do site:
+## 🛠 Como este projeto foi feito
 
-```bash
-python tools/curso.py validar 12    # confere a aula 12 (sem número, confere todas)
-python tools/curso.py indice        # atualiza o aulas.json
-```
+Toda a geração de áudio foi desenhada para rodar de forma reprodutível a partir dos roteiros em Markdown, sem depender de serviços pagos de TTS.
 
-4. Acrescente a aula ao [`docs/REGISTRO_DE_CONTEUDO.md`](docs/REGISTRO_DE_CONTEUDO.md).
+### 1. Arquitetura de dois motores
+- **Por que dois motores:** o **Qwen3-TTS** entrega excelente naturalidade e sotaque regional em espanhol (*sheísmo/zheísmo* argentino em `LL`/`Y` e *distinción* espanhola em `C`/`Z`), mas não foi tão consistente em português. O **Kokoro (`pf_dora`)** resolveu a narração brasileira com estabilidade, rapidez e licença aberta (Apache 2.0), rodando só em CPU.
+- **Precisão na GPU:** nas placas NVIDIA Tesla T4 (sem suporte nativo a `bfloat16`), o Qwen3-TTS roda em `float32`, evitando loops de repetição em falas mais longas (`float16` travava em alguns trechos).
 
-Correções de espanhol são muito bem-vindas, principalmente de falantes nativos
-da Argentina e da Espanha. Abra uma *issue* ou um *pull request*.
+### 2. Refinamento e aprovação das vozes
+1. **Seleção pelo ouvido:** foram comparadas vozes geradas via `Qwen3-TTS-1.7B-VoiceDesign`, opções do Kokoro e gravações limpas até chegar ao elenco final aprovado em uma apresentação única de 51 segundos.
+2. **Referências limpas (`vozes/qwen/`):** frases inteiras, sem ruído e com meio segundo de silêncio no final, acompanhadas da transcrição exata em `.txt` (`colab/referencias.py`).
+3. **Léxico de pronúncia (`docs/AUDIO.md`, seção 5):** siglas e termos técnicos de IT/OT (`PLC`, `VLAN`, `SCADA`, `firewall`, `troubleshooting`, `Zero Trust` etc.) são convertidos para a forma falada apenas nas vozes em espanhol, respeitando diferenças regionais (ex.: `VPN` e `wifi` no Diego).
+4. **Conferência automática com Whisper:** cada fala gerada no Kaggle passa por transcrição automática (`whisper-large-v3-turbo`) comparada ao roteiro. Falas abaixo de 80% de semelhança são descartadas e refeitas automaticamente (média de 98–100% nas aulas).
+5. **Controle de duração e volume:** falas com duração fora do esperado para o tamanho do texto são regeradas até 3 vezes; na montagem, cada voz é igualada em volume e o MP3 final é normalizado (`-19 LUFS`, pico `-1,5 dB`, 128 kbps mono, 44,1 kHz).
+6. **Cache por hash de conteúdo:** cada fala única (incluindo repetições de *shadowing*) é salva uma única vez em `audios/_cache/`. Mudar uma frase ou linha do léxico refaz apenas as falas atingidas.
 
-## Como gerar e publicar os áudios
+### 3. Geração distribuída no Kaggle
+As **15.878 falas únicas** (10.579 em espanhol + 5.299 da narradora) foram geradas em lotes:
+- **Espanhol (`colab/kaggle/enviar.py espanhol`):** blocos enviados para instâncias privadas com **2× NVIDIA Tesla T4** rodando em paralelo (metade das aulas em cada GPU), com síntese Qwen3-TTS, conferência Whisper, regeneração e empacotamento em ZIP.
+- **Narradora (`colab/kaggle/enviar.py narradora`):** blocos em máquinas **só com CPU** (sem gastar cota de GPU), rodando Kokoro em paralelo.
+- **Montagem local (`tools/audio.py gerar`):** baixa os ZIPs para `audios/_cache/` e monta os 120 MP3s finais localmente via `ffmpeg`, aplicando pausas `[PAUSA Ns]` e ritmo `[LENTO]` (85% da velocidade sem alterar o tom).
 
-O roteiro é a fonte do áudio. A narradora usa o
-[Kokoro](https://github.com/thewh1teagle/kokoro-onnx), que roda só com o
-processador. As vozes em espanhol usam o
-[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), que pede uma placa de vídeo
-NVIDIA. Os dois são abertos e gratuitos. O resumo do caminho:
+---
 
-```bash
-python tools/audio.py ambiente       # confere se o computador está pronto
-python colab/kaggle/enviar.py preparar   # ou gere as falas no Kaggle (docs/AUDIO.md, 3.6)
-python tools/audio.py gerar 1        # gera a Aula 001, para ouvir e aprovar
-python tools/audio.py conferir 1     # um modelo ouve cada fala e compara com o roteiro
-python tools/audio.py gerar todas    # gera o curso; se parar, o mesmo comando continua
-python tools/curso.py envio          # junta os MP3 em uma pasta, para subir
-python tools/curso.py indice         # atualiza a lista do site
-```
-
-A instalação, os cuidados, a hospedagem dos arquivos e o que ainda não foi
-testado estão no [`docs/AUDIO.md`](docs/AUDIO.md).
-
-## Como publicar no GitHub Pages
-
-1. No repositório, abra **Settings** e depois **Pages**.
-2. Em **Source**, escolha **Deploy from a branch**.
-3. Em **Branch**, escolha `main` e a pasta `/ (root)`, e salve.
-4. Em cerca de um minuto, o site aparece no endereço do topo deste arquivo.
-
-O arquivo `.nojekyll` faz o GitHub servir os arquivos `.md` como estão.
-
-A fonte do site é a [Barlow](https://github.com/jpt/barlow), guardada em
-`assets/fontes/` com a licença dela (OFL).
-
-## Como este projeto foi feito
-
-Toda a geração de áudio foi desenhada para rodar de forma reprodutível a partir
-dos roteiros em Markdown, sem depender de serviços pagos de TTS.
-
-### Arquitetura de vozes e motores
-
-| Personagem | Papel | Motor | Detalhes |
-| :--- | :--- | :--- | :--- |
-| **Dora** | Narradora (português) | [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) (`kokoro-v1.0`) | Voz brasileira `pf_dora` (`pt-br`), licença Apache 2.0; roda só em CPU |
-| **Lucía** | Espanhol da Argentina (Buenos Aires) | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) `1.7B-Base` | Clonagem zero-shot a partir de `vozes/qwen/lucia.wav` e `lucia.txt` |
-| **Martín** | Espanhol da Argentina (Rosario) | Qwen3-TTS `1.7B-Base` | Clonagem zero-shot a partir de `vozes/qwen/martin.wav` e `martin.txt` |
-| **Diego** | Espanhol da Espanha (Madri) | Qwen3-TTS `1.7B-Base` | Clonagem zero-shot a partir de `vozes/qwen/diego.wav` e `diego.txt` |
-
-- **Por que dois motores:** o Qwen3-TTS entrega excelente naturalidade e
-  sotaque regional em espanhol (sheísmo/zheísmo argentino em `LL`/`Y` e
-  *distinción* espanhola em `C`/`Z`), mas não foi tão consistente em português.
-  O Kokoro (`pf_dora`) resolveu a narração brasileira com estabilidade, rapidez
-  e licença aberta.
-- **Precisão na GPU:** nas placas NVIDIA Tesla T4 (sem suporte nativo a
-  `bfloat16`), o Qwen3-TTS roda em `float32`, evitando loops de repetição em
-  falas mais longas (`float16` travava em alguns trechos).
-
-### Refinamento e aprovação das vozes
-
-1. **Testes e seleção:** foram comparadas vozes desenhadas via
-   `Qwen3-TTS-1.7B-VoiceDesign`, opções do Kokoro e gravações de referência
-   limpas até chegar à combinação final das 4 vozes (`Dora`, `Lucía`, `Martín`
-   e `Diego`), validada pelo ouvido em uma apresentação única de 51 segundos
-   (`apresentacao.mp3`).
-2. **Gravações de referência (`vozes/qwen/`):** frases inteiras, sem ruído e
-   com meio segundo de silêncio no final, acompanhadas da transcrição exata em
-   `.txt` (`colab/referencias.py`).
-3. **Léxico de pronúncia (`docs/AUDIO.md`, seção 5):** siglas e termos técnicos
-   de IT/OT (`PLC`, `VLAN`, `SCADA`, `firewall`, `troubleshooting`, `Zero Trust`
-   etc.) são convertidos para a forma falada apenas nas vozes em espanhol,
-   respeitando diferenças regionais (ex.: `VPN` e `wifi` no Diego).
-4. **Conferência automática com Whisper:** cada fala gerada no Kaggle passa por
-   transcrição automática (`whisper-large-v3-turbo`) comparada com o roteiro.
-   Falas abaixo de 80% de semelhança são descartadas e regeneradas
-   automaticamente (atingindo média de 98–100% nas aulas geradas).
-5. **Controle de duração e volume:** falas com duração fora do esperado para o
-   tamanho do texto são refeitas até 3 vezes; na montagem, cada voz é igualada
-   em volume e o MP3 final é normalizado (`-19 LUFS`, pico `-1,5 dB`, 128 kbps
-   mono, 44,1 kHz).
-6. **Cache por hash de conteúdo:** cada fala única (incluindo repetições de
-   *shadowing*) é salva uma única vez em `audios/_cache/` com chave baseada no
-   texto, voz, ritmo e versão do modelo/referência. Se uma frase ou linha do
-   léxico mudar, só as falas afetadas são regeradas.
-
-### Geração distribuída no Kaggle
-
-Como o curso soma **~15.878 falas únicas** (10.579 em espanhol + 5.299 da
-narradora), a geração foi dividida e executada no Kaggle:
-
-- **Vozes em espanhol (`colab/kaggle/enviar.py espanhol`):** blocos enviados
-  para instâncias privadas com **2× NVIDIA Tesla T4** rodando em paralelo
-  (metade das aulas em cada placa). Em cada bloco, o Kaggle gera as falas com
-  Qwen3-TTS, confere com Whisper, refaz o que foi descartado e compacta tudo em
-  ZIPs de cache.
-- **Narradora (`colab/kaggle/enviar.py narradora`):** blocos em máquinas **só
-  com CPU** (sem consumir cota de GPU), rodando Kokoro em paralelo.
-- **Montagem local (`tools/audio.py gerar`):** baixa os ZIPs para
-  `audios/_cache/` e monta os 120 MP3s finais localmente usando `ffmpeg`, com
-  as pausas `[PAUSA Ns]` e o ritmo `[LENTO]` (85% da velocidade sem alterar o
-  tom).
-
-### Principais scripts
+## 📜 Scripts principais
 
 | Arquivo | Função |
 | :--- | :--- |
@@ -228,11 +155,58 @@ narradora), a geração foi dividida e executada no Kaggle:
 | [`colab/referencias.py`](colab/referencias.py) | Corta e prepara as gravações de referência de `vozes/qwen/` |
 | [`colab/apresentacao.py`](colab/apresentacao.py) | Gera o áudio de apresentação com as 4 vozes juntas para aprovação |
 
-## Licença
+---
 
-Este projeto é distribuído sob a [licença MIT](LICENSE) — uso, cópia,
-modificação e distribuição livres, inclusive para fins comerciais, mantendo o
-aviso de copyright.
+## ☁️ Hospedagem dos áudios
 
-*(Componentes de terceiros mantêm suas próprias licenças: fonte Barlow em OFL,
-Kokoro em Apache 2.0 e Qwen3-TTS conforme a licença do projeto original.)*
+Os 120 MP3s somam **1,63 GB** (acima do limite de 1 GB do GitHub Pages). Por isso ficam hospedados fora do branch principal, com **fallback automático** configurado em [`config.json`](config.json):
+
+1. **GitHub Releases (`audios-v1`):** `https://github.com/marceloasl99/espanhol-aulas-para-it/releases/download/audios-v1/`
+2. **Internet Archive (espelho):** `https://archive.org/download/espanhol-audio-it-ot/`
+
+Se o primeiro servidor falhar, o player em [`assets/app.js`](assets/app.js) troca automaticamente para o próximo e retoma do mesmo segundo.
+
+---
+
+## 📄 Licença
+
+Este projeto é distribuído sob a [licença MIT](LICENSE) — uso, cópia, modificação e distribuição livres, inclusive para fins comerciais, mantendo o aviso de copyright.
+
+*(Componentes de terceiros mantêm suas próprias licenças: fonte Barlow em OFL, Kokoro em Apache 2.0 e Qwen3-TTS conforme a licença do projeto original.)*
+
+---
+
+<a name="english-version"></a>
+
+<details>
+<summary><b>🇺🇸 English version (click to expand)</b></summary>
+
+<br/>
+
+<p align="center">
+  <strong>🇦🇷🇪🇸 Spanish in Audio for IT/OT</strong><br/>
+  Open-source, free Spanish audio course for Brazilian Portuguese speakers — <b>120 lessons (~30.5 hours of audio)</b>.<br/>
+  Focused on <b>Argentine Spanish (80%)</b> contrasted with <b>Peninsular Spanish (20%)</b>, applied to IT, OT/industrial automation, networking, and cybersecurity.
+</p>
+
+> ⚠️ **About voices & review.** All 4 voices are AI-generated (Kokoro and Qwen3-TTS) and verified with Whisper (98–100% average script match). No native speaker has reviewed the entire course yet — corrections via issue or pull request are very welcome.
+
+### Structure
+- **Phase 1 — Basic (lessons 001–050):** pronunciation, core grammar, and everyday situations (explanations in Portuguese).
+- **Phase 2 — Intermediate (lessons 051–090):** verb tenses, subjunctive, real Argentine vs. Spanish usage, and workplace communication (mixed PT/ES).
+- **Phase 3 — Advanced IT/OT (lessons 091–120):** industrial networks, cybersecurity, AI governance, and executive communication (mostly Spanish).
+
+Every lesson follows the same 5 blocks: concept of the day, examples & AR/ES contrast, dialogue, active shadowing drill, and quick closing challenge — paired with a 1-page printable A4 cheat sheet.
+
+### How it was built
+- **Two TTS engines:** **Kokoro (`pf_dora`, Apache 2.0)** runs on CPU for Brazilian Portuguese narration; **Qwen3-TTS `1.7B-Base`** clones clean reference recordings in `vozes/qwen/` for Lucía (Buenos Aires), Martín (Rosario), and Diego (Madrid) using `float32` precision on NVIDIA Tesla T4 GPUs to avoid long-utterance repetition loops.
+- **Voice refinement:** human-approved voice selection, custom IT/OT pronunciation lexicon (`docs/AUDIO.md`, section 5), automated Whisper (`whisper-large-v3-turbo`) transcription check with regeneration below 80% similarity, duration sanity checks, per-voice loudness matching, and final normalization (`-19 LUFS`, `-1.5 dB` peak, 128 kbps mono, 44.1 kHz).
+- **Distributed Kaggle generation:** 15,878 unique utterances (10,579 Spanish + 5,299 narrator) generated via `colab/kaggle/enviar.py` on **2× T4 GPU** Kaggle kernels (Spanish) and **CPU-only** kernels (narrator), then assembled locally with `ffmpeg`.
+- **Dual-host audio fallback:** all 120 MP3s (1.63 GB) are hosted on **GitHub Releases (`audios-v1`)** with automatic failover to **Internet Archive** configured in `config.json` and handled seamlessly by `assets/app.js`.
+
+### License
+Released under the [MIT License](LICENSE). Third-party components keep their respective licenses (Barlow font: OFL; Kokoro: Apache 2.0; Qwen3-TTS: original project license).
+
+<p align="right"><a href="#top">⬆️ Back to top</a></p>
+
+</details>
