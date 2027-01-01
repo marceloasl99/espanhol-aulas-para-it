@@ -308,11 +308,11 @@
 
 [NARRADOR|pt-BR] Frase oito, o "mesmo assim" argentino.
 
-[LUCÍA|es-AR] [LENTO] Estaba cansado, pero fui igual.
+[MARTÍN|es-AR] [LENTO] Estaba cansado, pero fui igual.
 
 [PAUSA 5s]
 
-[LUCÍA|es-AR] Estaba cansado, pero fui igual.
+[MARTÍN|es-AR] Estaba cansado, pero fui igual.
 
 [PAUSA 5s]
 
