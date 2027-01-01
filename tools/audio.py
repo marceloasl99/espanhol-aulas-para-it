@@ -39,6 +39,7 @@ import tempfile
 import threading
 import time
 import unicodedata
+import urllib.request
 import wave
 from pathlib import Path
 
@@ -113,6 +114,13 @@ VOZES_QWEN = {
               "ciudad. Hoy vamos a revisar el cortafuegos y las direcciones de la red."),
 }
 
+# A narradora não usa o Qwen: usa o Kokoro (licença Apache 2.0), voz brasileira pf_dora,
+# escolhida em 01/01/2027. Ele roda bem só com o processador.
+KOKORO_VERSAO, KOKORO_VOZ, KOKORO_IDIOMA = "kokoro-v1.0", "pf_dora", "pt-br"
+KOKORO_ARQUIVOS = ("kokoro-v1.0.onnx", "voices-v1.0.bin")          # baixados em vozes/kokoro/
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+COM_REFERENCIA = [v for v in PERSONAGENS if v != "NARRADOR"]        # vozes que copiam uma gravação
+
 # --- montagem
 RESPIRO = 0.45            # segundos de silêncio entre duas vozes
 RESPIRO_MESMA_VOZ = 0.35  # entre duas falas da mesma voz, quando vêm de pedidos separados
@@ -139,7 +147,10 @@ def resumo_de_arquivo(caminho):
         return "sem-arquivo"
     marca = (str(caminho), s.st_size, s.st_mtime_ns)
     if marca not in _RESUMOS:
-        _RESUMOS[marca] = hashlib.sha1(caminho.read_bytes()).hexdigest()[:12]
+        dados = caminho.read_bytes()
+        if caminho.suffix == ".txt":
+            dados = dados.replace(b"\r\n", b"\n")     # o Git troca as quebras de linha no Windows
+        _RESUMOS[marca] = hashlib.sha1(dados).hexdigest()[:12]
     return _RESUMOS[marca]
 
 
@@ -164,7 +175,10 @@ class Pedido:
 
     @property
     def chave(self):
-        if self.motor == "qwen":
+        if self.motor == "qwen" and self.turnos[0][0] == "NARRADOR":
+            _, lento, texto = self.turnos[0]
+            partes = [KOKORO_VERSAO, KOKORO_VOZ, str(RITMO_LENTO) if lento else "1", texto]
+        elif self.motor == "qwen":
             voz, lento, texto = self.turnos[0]
             nome = VOZES_QWEN[voz][0]
             pasta = self.raiz / "vozes" / "qwen"
@@ -369,7 +383,7 @@ class MotorGemini:
 
 # ------------------------------------------------------------ motor qwen
 
-def carregar_qwen(modelo, dispositivo="auto"):
+def carregar_qwen(modelo, dispositivo="auto", precisao="auto"):
     """Carrega um modelo do Qwen3-TTS. Na primeira vez, ele é baixado (4,5 GB o de 1.7B)."""
     try:
         import torch
@@ -386,7 +400,12 @@ def carregar_qwen(modelo, dispositivo="auto"):
     print(f"  carregando {modelo} em {dispositivo} (na primeira vez, o modelo é baixado)...", flush=True)
     if dispositivo == "cpu":
         return Qwen3TTSModel.from_pretrained(modelo, device_map="cpu", dtype=torch.float32)
-    return Qwen3TTSModel.from_pretrained(modelo, device_map="cuda:0", dtype=torch.bfloat16)
+    if precisao == "auto":
+        # Placas anteriores à série 30 (a T4 do Colab e do Kaggle) não têm bfloat16 próprio. Nelas, float16 faz o
+        # modelo travar em repetições nas falas compridas: usa float32, que pede mais memória.
+        precisao = "bfloat16" if torch.cuda.get_device_capability(0)[0] >= 8 else "float32"
+    print(f"  precisão: {precisao}", flush=True)
+    return Qwen3TTSModel.from_pretrained(modelo, device_map="cuda:0", dtype=getattr(torch, precisao))
 
 
 def idioma_qwen(modelo, nome):
@@ -438,21 +457,47 @@ def duracao_normal(caracteres, segundos, lento=False):
     return caracteres / 26 <= segundos <= (caracteres / 6 + 4) * folga
 
 
+class MotorKokoro:
+    """A narradora. Baixa o modelo na primeira vez (cerca de 340 MB)."""
+
+    def __init__(self, raiz):
+        try:
+            from kokoro_onnx import Kokoro
+        except ImportError:
+            raise SystemExit("Falta o pacote kokoro-onnx. Rode: python -m pip install -r tools/requirements-audio.txt")
+        pasta = raiz / "vozes" / "kokoro"
+        pasta.mkdir(parents=True, exist_ok=True)
+        for nome in KOKORO_ARQUIVOS:
+            if not (pasta / nome).exists():
+                print(f"Baixando {nome} (só na primeira vez)...", flush=True)
+                urllib.request.urlretrieve(KOKORO_URL + nome, pasta / f"{nome}.parte")
+                os.replace(pasta / f"{nome}.parte", pasta / nome)
+        self.modelo = Kokoro(*(str(pasta / nome) for nome in KOKORO_ARQUIVOS))
+
+    def gerar(self, p):
+        _, lento, texto = p.turnos[0]
+        onda, taxa = self.modelo.create(texto, voice=KOKORO_VOZ, speed=1.0, lang=KOKORO_IDIOMA)
+        return salvar_wav_padrao(onda, taxa, RITMO_LENTO if lento else 1.0)
+
+
 class MotorQwen:
     nome = "qwen"
 
-    def __init__(self, raiz, modelo, dispositivo="auto"):
+    def __init__(self, raiz, modelo, dispositivo="auto", precisao="auto"):
         self.pasta = raiz / "vozes" / "qwen"
-        faltam = [VOZES_QWEN[v][0] for v in PERSONAGENS
+        faltam = [VOZES_QWEN[v][0] for v in COM_REFERENCIA
                   if not (self.pasta / f"{VOZES_QWEN[v][0]}.wav").exists()
                   or not (self.pasta / f"{VOZES_QWEN[v][0]}.txt").exists()]
         if faltam:
             raise SystemExit(f"Faltam as vozes de referência de: {', '.join(faltam)}. "
                              f"Rode antes: python tools/audio.py vozes-qwen")
-        self.modelo = carregar_qwen(modelo, dispositivo)
+        self.raiz, self.opcoes_do_modelo = raiz, (modelo, dispositivo, precisao)
+        self.modelo, self.narradora = None, None     # cada um é carregado só quando fizer falta
         self.idiomas, self.referencias = {}, {}
 
     def preparar_voz(self, voz):
+        if self.modelo is None:
+            self.modelo = carregar_qwen(*self.opcoes_do_modelo)
         if voz not in self.referencias:
             nome, idioma = VOZES_QWEN[voz][0], VOZES_QWEN[voz][1]
             self.idiomas[voz] = idioma_qwen(self.modelo, idioma)
@@ -463,6 +508,10 @@ class MotorQwen:
     def gerar_lote(self, pedidos):
         """Gera de uma vez várias falas da mesma voz. Devolve os bytes de um WAV por fala."""
         voz = pedidos[0].turnos[0][0]
+        if voz == "NARRADOR":
+            if self.narradora is None:
+                self.narradora = MotorKokoro(self.raiz)
+            return [self.narradora.gerar(p) for p in pedidos]
         self.preparar_voz(voz)
         textos = [p.turnos[0][2] for p in pedidos]
         # Teto de duração: sem ele, uma fala que "trava" pode render minutos de áudio.
@@ -514,7 +563,8 @@ def gerar_trechos_qwen(motor, faltam, pasta, lote, maximo):
             for p, dados in zip(grupo, audios):
                 lento = p.turnos[0][1]
                 segundos, tentativa = segundos_do_wav(dados), 1
-                while not duracao_normal(p.caracteres, segundos, lento) and tentativa < TENTATIVAS_QWEN:
+                while (voz != "NARRADOR" and not duracao_normal(p.caracteres, segundos, lento)     # o Kokoro repete igual
+                       and tentativa < TENTATIVAS_QWEN):
                     tentativa += 1
                     outro = motor.gerar(p)
                     s = segundos_do_wav(outro)
@@ -548,7 +598,7 @@ def cmd_vozes_qwen(raiz, args):
     pasta = raiz / "vozes" / "qwen"
     opcoes = pasta / "opcoes"
     pasta.mkdir(parents=True, exist_ok=True)
-    quais = [v for v in PERSONAGENS if not args.voz or VOZES_QWEN[v][0] == args.voz]
+    quais = [v for v in COM_REFERENCIA if not args.voz or VOZES_QWEN[v][0] == args.voz]
     if args.opcoes <= 1:
         quais = [v for v in quais if args.refazer or not (pasta / f"{VOZES_QWEN[v][0]}.wav").exists()]
         if not quais:
@@ -571,7 +621,7 @@ def cmd_vozes_qwen(raiz, args):
         print("Ouça as opções em vozes/qwen/opcoes/ e escolha uma de cada personagem com, por exemplo:\n"
               "  python tools/audio.py escolher-voz lucia 2")
     else:
-        print("Ouça os 4 arquivos de vozes/qwen/. Para trocar uma voz: python tools/audio.py vozes-qwen "
+        print("Ouça os arquivos de vozes/qwen/. Para trocar uma voz: python tools/audio.py vozes-qwen "
               "--voz lucia --refazer. Para escolher entre várias: --opcoes 3.")
     return 0
 
@@ -883,7 +933,7 @@ def cmd_gerar(raiz, args):
         motivo = None
         if faltam:
             if motor is None:
-                motor = (MotorQwen(raiz, modelo_de(args), args.dispositivo) if args.motor == "qwen"
+                motor = (MotorQwen(raiz, modelo_de(args), args.dispositivo, args.precisao) if args.motor == "qwen"
                          else MotorGemini(raiz))
             if args.motor == "qwen":
                 motivo = gerar_trechos_qwen(motor, faltam, pasta, args.lote, args.max)
@@ -1008,7 +1058,7 @@ def cmd_ambiente(raiz, args):
     except ImportError:
         linha("falta", "PyTorch não instalado (docs/AUDIO.md, seção 2)")
 
-    for modulo, pacote in (("qwen_tts", "qwen-tts"), ("soundfile", "soundfile")):
+    for modulo, pacote in (("qwen_tts", "qwen-tts"), ("soundfile", "soundfile"), ("kokoro_onnx", "kokoro-onnx")):
         try:
             __import__(modulo)
             from importlib.metadata import version
@@ -1023,7 +1073,7 @@ def cmd_ambiente(raiz, args):
           f"{livre:.0f} GB livres no disco do projeto (os modelos, as falas e os MP3 do curso pedem cerca de 20 GB)")
 
     pasta = raiz / "vozes" / "qwen"
-    for voz in PERSONAGENS:
+    for voz in COM_REFERENCIA:
         nome = VOZES_QWEN[voz][0]
         wav, txt = pasta / f"{nome}.wav", pasta / f"{nome}.txt"
         if wav.exists() and txt.exists() and txt.read_text(encoding="utf-8").strip():
@@ -1192,7 +1242,7 @@ def cmd_conferir_local(raiz, args):
         if args.descartar:
             for r in apontadas:
                 vezes = reprovadas(pasta).get(r["chave"], 0)
-                if vezes >= REPROVACOES_MAXIMAS:
+                if vezes >= REPROVACOES_MAXIMAS or r["voz"] == "NARRADOR":     # o Kokoro sairia igual
                     continue     # o modelo de transcrição pode estar errado: fica para o ouvido
                 reprovar(pasta, r["chave"])
                 total_descartadas += 1
@@ -1291,6 +1341,8 @@ def main():
     p.add_argument("--lote", type=int, default=4, help="qwen: quantas falas gerar de cada vez (padrão 4)")
     p.add_argument("--dispositivo", choices=["auto", "cuda", "cpu"], default="auto",
                    help="qwen: onde o modelo roda; cpu serve só para um teste curto")
+    p.add_argument("--precisao", choices=["auto", "bfloat16", "float16", "float32"], default="auto",
+                   help="qwen: números usados na placa; auto escolhe pela geração da placa")
     p.add_argument("--opcoes", type=int, default=1, help="vozes-qwen: cria N opções de cada voz para escolher")
     p.add_argument("--voz", choices=[v[0] for v in VOZES_QWEN.values()],
                    help="vozes-qwen: cria só a voz deste personagem")

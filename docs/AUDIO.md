@@ -5,16 +5,13 @@ computador com placa NVIDIA, conferir o resultado e publicar os arquivos.
 
 **Situação em 01/01/2027**
 
-- Os 120 roteiros estão prontos. Nenhum áudio de aula completa foi gerado.
-- O gerador (`tools/audio.py`) usa o Qwen3-TTS, que roda no próprio computador,
-  sem custo e sem cota.
-- O Qwen3-TTS de verdade rodou só no processador, em um teste curto: criou as
-  4 vozes e gerou o começo da Aula 001. **Falta a primeira geração em placa
-  NVIDIA, e falta alguém ouvir o resultado.** A seção 9 separa o que foi
-  testado do que não foi.
-- O Gemini TTS, do Google, teve as vozes aprovadas pelo ouvido, mas a cota
-  gratuita é de 10 pedidos por dia. Ele continua no script como segunda opção
-  (anexo A).
+- Os 120 roteiros estão prontos e **as 4 vozes foram aprovadas pelo ouvido**.
+- A narradora, Dora, usa o **Kokoro** (voz brasileira `pf_dora`, licença
+  Apache 2.0). Roda só com o processador.
+- Lúcia, Martín e Diego usam o **Qwen3-TTS**, que imita as gravações de
+  `vozes/qwen/` e pede uma placa NVIDIA.
+- O curso foi gerado no Kaggle, que empresta 2 placas T4 de graça (seção 3.6).
+- O Gemini TTS, do Google, fica no script como segunda opção (anexo A).
 
 **O caminho inteiro, em uma tela**
 
@@ -135,55 +132,26 @@ not installed` e `SoX could not be found`. Nenhum dos dois é necessário.
 
 ## 3. Gerar os áudios
 
-### 3.1 Ouvir e escolher as 4 vozes
+### 3.1 As 4 vozes
 
-Cada personagem tem uma **gravação de referência** de cerca de 10 segundos, na
-pasta `vozes/qwen/`, e o texto dela em um arquivo `.txt` de mesmo nome. O
-Qwen3-TTS imita essa gravação em todas as falas do personagem. A mesma
-gravação vale para as 120 aulas, e é isso que mantém a voz igual.
+| Personagem | Motor | De onde vem a voz |
+| :--- | :--- | :--- |
+| Dora, a narradora | Kokoro 1.0 | Voz pronta `pf_dora`, idioma `pt-br`, velocidade 1,0 |
+| Lucía (Buenos Aires) | Qwen3-TTS 1.7B | `vozes/qwen/lucia.wav` e `lucia.txt` |
+| Martín (Rosario) | Qwen3-TTS 1.7B | `vozes/qwen/martin.wav` e `martin.txt` |
+| Diego (Madri) | Qwen3-TTS 1.7B | `vozes/qwen/diego.wav` e `diego.txt` |
 
-**O repositório já traz 4 vozes**, criadas no teste de 01/01/2027 pelo próprio
-Qwen3-TTS, a partir de uma descrição em texto (idade, sotaque, jeito de
-falar). **Ninguém as ouviu ainda.** Comece por aí: abra os 4 arquivos `.wav`
-de `vozes/qwen/` em qualquer player.
+A mesma voz vale para as 120 aulas. O modelo da narradora (340 MB) é baixado
+sozinho, na primeira vez, para `vozes/kokoro/`.
 
-| Personagem | O que a voz precisa ter |
-| :--- | :--- |
-| Narrador | Português do Brasil natural, sem sotaque de Portugal |
-| Lucía e Martín | Sotaque de Buenos Aires: o `LL` e o `Y` com som de "ch" (*yo*, *calle*, *llave*) |
-| Diego | Sotaque de Madri: o `Z` e o `C` com a língua entre os dentes (*ciberseguridad*, *centro*, *ciudad*) |
+**Origem das gravações de referência.** São trechos de amostras geradas pelo
+Gemini TTS, do Google, cortados em frases inteiras, com meio segundo de silêncio
+no fim (o script é `colab/referencias.py`). Os termos de uso do Google proíbem
+"replicar qualquer componente dos serviços", e não está claro se isso alcança
+este uso. Quem for republicar o curso deve avaliar esse ponto.
 
-Se as 4 servirem, este passo acabou. Para trocar alguma, crie opções e escolha:
-
-```powershell
-python tools/audio.py vozes-qwen --voz lucia --opcoes 3
-python tools/audio.py escolher-voz lucia 2
-```
-
-O primeiro comando cria 3 opções da voz em `vozes/qwen/opcoes/`. Sem o
-`--voz`, cria 3 opções de cada personagem. O segundo põe a opção escolhida no
-lugar da voz oficial. Na primeira vez, o modelo que desenha vozes é baixado
-(4,5 GB). A descrição e a frase de cada voz ficam no começo de
-`tools/audio.py`, em `VOZES_QWEN`. Se nenhuma opção servir, mude a descrição
-e rode de novo.
-
-**O ponto mais incerto do projeto é o sotaque argentino.** Não se sabe se a voz
-desenhada por descrição sai com o som de "ch". Se não sair, há dois caminhos:
-
-- **Usar uma gravação de verdade.** Coloque em `vozes/qwen/` um arquivo WAV de
-  5 a 15 segundos (`lucia.wav`, `martin.wav`), com uma pessoa só, sem música e
-  sem ruído, e no `.txt` de mesmo nome o texto exato que é falado. A pessoa
-  gravada precisa autorizar o uso.
-- **Usar as amostras aprovadas do Gemini** como referência (anexo A). Os termos
-  de uso do Google não falam de vozes, mas proíbem "replicar qualquer
-  componente dos serviços". Não está claro se isso cobre este uso. A decisão é
-  do dono do projeto.
-
-Trocar a gravação de um personagem muda todas as falas dele. Por isso a
-escolha vem antes de gerar o curso. Depois de escolher, guarde as vozes no
-repositório (`git add vozes/qwen`), para que outro computador gere a mesma
-voz. Se a gravação for de uma pessoa de verdade, lembre que o repositório é
-público.
+**Precisão.** Na placa T4, use `--precisao float32`. Em `float16` o modelo entra
+em repetição nas falas longas. O padrão `auto` já faz essa escolha.
 
 ### 3.2 Gerar e aprovar a Aula 001
 
@@ -272,6 +240,20 @@ O `gerar` sabe o que precisa ser refeito:
 | O modelo (`--modelo 0.6B`) | Todas as falas |
 
 O comando `situacao` mostra como "MP3 antigo" as aulas que ficaram para trás.
+
+### 3.6 Gerar no Kaggle
+
+Com a conta do Kaggle autenticada (`kaggle auth login`), na pasta do projeto:
+
+```bash
+python colab/kaggle/enviar.py preparar     # envia as vozes e o código, em um conjunto privado
+python colab/kaggle/enviar.py espanhol     # Lúcia, Martín e Diego, em blocos, com 2 placas T4
+python colab/kaggle/enviar.py narradora    # Dora, em máquinas sem placa (não gasta a cota)
+python tools/audio.py gerar todas          # monta os 120 MP3 no seu computador, sem placa
+```
+
+As falas voltam para `audios/_cache/`. A montagem só junta as falas com as
+pausas do roteiro e pede apenas o `ffmpeg` e o pacote `kokoro-onnx`.
 
 ## 4. Como o áudio é montado a partir do roteiro
 

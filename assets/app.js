@@ -150,7 +150,7 @@
   }
 
   /* ---------- roteiro ---------- */
-  const VOZES = { 'NARRADOR': 'Narrador', 'LUCÍA': 'Lucía', 'MARTÍN': 'Martín', 'DIEGO': 'Diego' };
+  const VOZES = { 'NARRADOR': 'Dora', 'LUCÍA': 'Lucía', 'MARTÍN': 'Martín', 'DIEGO': 'Diego' };
   const PAISES = { 'pt-BR': 'português', 'es-AR': 'Argentina', 'es-ES': 'Espanha' };
 
   function roteiro(fonte) {
@@ -167,7 +167,7 @@
       } else if ((m = /^\[([^\]|]+)\|([A-Za-z]{2}-[A-Za-z]{2})\]\s*(\[LENTO\]\s*)?(.*)$/.exec(linha))) {
         const [, voz, idioma, lento, texto] = m;
         const espanhol = idioma.startsWith('es');
-        saida.append(el('div', { class: 'fala ' + (espanhol ? 'es ' + idioma.toLowerCase() : 'pt') },
+        saida.append(el('div', { class: 'fala voz-' + semAcento(voz) + (espanhol ? ' es ' + idioma.toLowerCase() : ' pt') },
           el('p', { class: 'quem' },
             el('b', null, VOZES[voz] || voz),
             el('span', null, PAISES[idioma] || idioma),
@@ -212,6 +212,43 @@
     guarda.gravar('concluidas', [...concluidas]);
     atualizarConcluir();
     if (!$('vista-lista').hidden) desenharLista();
+  }
+
+  /* ---------- mapa do curso ---------- */
+  function desenharMapa(ultima) {
+    const linhas = dados.fases.map((fase) => {
+      const estacoes = dados.modulos.filter((m) => m.fase === fase.id).map((mod) => {
+        const aulas = dados.aulas.filter((a) => a.modulo === mod.id);
+        const feitas = aulas.filter((a) => concluidas.has(a.n)).length;
+        const paradas = el('span', { class: 'paradas', 'aria-hidden': 'true' }, ...aulas.map((a) => el('i', {
+          class: concluidas.has(a.n) ? 'feita' : ultima && ultima.n === a.n ? 'aqui' : disponivel(a) ? 'pronta' : null
+        })));
+        const botao = el('button', {
+          type: 'button', class: 'estacao', title: mod.titulo,
+          'aria-label': 'Módulo ' + mod.id + ': ' + mod.titulo + '. ' + feitas + ' de ' + aulas.length + ' aulas concluídas'
+        }, paradas, el('span', null, mod.id + '. ' + mod.titulo));
+        botao.addEventListener('click', () => irAoModulo(mod.id));
+        return botao;
+      });
+      return el('div', { class: 'trilho', 'data-fase-cor': fase.id },
+        el('h2', null, fase.nome, el('small', null, 'aulas ' + fase.de + ' a ' + fase.ate + ', ' + fase.nivel)),
+        el('div', { class: 'estacoes' }, ...estacoes));
+    });
+    $('mapa').replaceChildren(...linhas);
+  }
+
+  function irAoModulo(id) {
+    $('busca').value = '';
+    $('so-disponiveis').checked = false;
+    $('filtro-modulo').value = '0';
+    abertos.add(id);
+    escolherFase(0);
+    const alvo = $('modulo-' + id);
+    if (alvo) {
+      const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      alvo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
+      alvo.querySelector('summary').focus({ preventScroll: true });
+    }
   }
 
   /* ---------- lista ---------- */
@@ -269,11 +306,13 @@
         const total = dados.aulas.filter((a) => a.modulo === mod.id);
         const feitas = total.filter((a) => concluidas.has(a.n)).length;
         const ol = el('ol');
-        const det = el('details', { class: 'modulo' },
+        const det = el('details', { class: 'modulo', id: 'modulo-' + mod.id },
           el('summary', null, el('div', null,
             el('h3', null, mod.titulo),
             el('small', null, 'Módulo ' + mod.id + ', aulas ' + mod.de + ' a ' + mod.ate +
-              (feitas ? ' (' + feitas + (feitas === 1 ? ' concluída)' : ' concluídas)') : '')))),
+              (feitas ? ' (' + feitas + (feitas === 1 ? ' concluída)' : ' concluídas)') : '')),
+            feitas ? el('span', { class: 'modulo-prog', 'aria-hidden': 'true' },
+              el('i', { style: '--pct:' + Math.round((feitas / total.length) * 100) + '%' })) : null)),
           ol);
         const preencher = () => { if (!ol.childElementCount) ol.append(...doModulo.map(linhaAula)); };
         if (filtrando || abertos.has(mod.id)) { det.open = true; }
@@ -301,7 +340,7 @@
         limpar));
     }
 
-    $('lista').replaceChildren(raiz);
+    $('lista-aulas').replaceChildren(raiz);
     $('resultado').textContent = aulas.length + (aulas.length === 1 ? ' aula' : ' aulas') + ' na lista';
 
     const feitas = dados.aulas.filter((a) => concluidas.has(a.n)).length;
@@ -310,13 +349,15 @@
     $('progresso-barra').value = feitas;
 
     const ultima = porNumero.get(guarda.ler('ultima', 0));
+    const alvo = ultima || porNumero.get(1);
     const cont = $('continuar');
-    cont.hidden = !ultima;
-    if (ultima) {
-      cont.href = '#aula-' + tres(ultima.n);
-      cont.replaceChildren(el('small', null, 'Continuar na aula ' + ultima.n),
-        el('strong', null, partes(ultima.titulo)[0]));
+    cont.hidden = !alvo;
+    if (alvo) {
+      cont.href = '#aula-' + tres(alvo.n);
+      cont.replaceChildren(el('small', null, ultima ? 'Continuar na aula ' + alvo.n : 'Começar pela aula 1'),
+        el('strong', null, partes(alvo.titulo)[0]));
     }
+    desenharMapa(ultima);
   }
 
   function escolherFase(id) {

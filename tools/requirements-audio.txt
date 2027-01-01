@@ -4,3 +4,5 @@
 # O script foi escrito e testado com a versão 0.1.1 do qwen-tts.
 qwen-tts==0.1.1
 soundfile
+# Voz da narradora (pf_dora). Funciona só com o processador.
+kokoro-onnx==0.4.9

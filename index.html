@@ -4,61 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#10161c" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Curso de espanhol em áudio para brasileiros de IT/OT, com foco no espanhol da Argentina.">
+  <meta name="theme-color" content="#0f2742" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d141d" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Curso de espanhol em áudio para brasileiros de TI e automação industrial, com foco no espanhol da Argentina. 120 aulas, do básico ao avançado.">
   <title>Espanhol para IT/OT: curso em áudio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2374ACDF'/%3E%3Crect y='11' width='32' height='10' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F6B40E'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fontes/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/estilo.css">
 </head>
-<body>
+<body class="na-lista">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
-    <a class="marca" href="#lista">
-      <span class="bandeira" aria-hidden="true"></span>
-      <span>Espanhol para IT/OT</span>
-    </a>
+    <div class="topo-dentro">
+      <a class="marca" href="#lista">
+        <span class="bandeira" aria-hidden="true"></span>
+        <span>Espanhol para IT/OT</span>
+      </a>
+      <a class="topo-link" href="https://github.com/marceloasl99/espanhol-aulas-para-it" rel="noopener">GitHub</a>
+    </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <p id="carregando" class="aviso" role="status">Carregando as aulas…</p>
-    <noscript><p class="aviso">Este site precisa de JavaScript para mostrar as aulas.</p></noscript>
+    <p id="carregando" class="aviso largura" role="status">Carregando as aulas…</p>
+    <noscript><p class="aviso largura">Este site precisa de JavaScript para mostrar as aulas.</p></noscript>
 
     <!-- Lista -->
-    <section id="vista-lista" hidden aria-labelledby="titulo-lista">
-      <h1 id="titulo-lista" tabindex="-1">Aulas</h1>
-
-      <div class="progresso">
-        <p id="progresso-texto"></p>
-        <progress id="progresso-barra" max="120" value="0" aria-labelledby="progresso-texto"></progress>
+    <section id="vista-lista" hidden aria-labelledby="titulo-curso">
+      <div class="painel">
+        <div class="painel-dentro largura">
+          <div class="abertura">
+            <h1 id="titulo-curso">Espanhol da Argentina para quem trabalha com TI e automação</h1>
+            <p class="chamada">Curso em áudio, em 120 aulas. A explicação é em português; você ouve, repete e leva o resumo de uma página.</p>
+            <ul class="fatos" aria-label="Resumo do curso">
+              <li><b>120</b> aulas</li>
+              <li><b>12</b> módulos</li>
+              <li><b>~35h</b> de áudio</li>
+              <li><b>80%</b> AR · <b>20%</b> ES</li>
+            </ul>
+            <a id="continuar" class="continuar" hidden></a>
+            <div class="progresso">
+              <p id="progresso-texto"></p>
+              <progress id="progresso-barra" max="120" value="0" aria-labelledby="progresso-texto"></progress>
+            </div>
+          </div>
+          <nav id="mapa" class="mapa" aria-label="Mapa do curso: 3 fases e 12 módulos"></nav>
+        </div>
       </div>
 
-      <a id="continuar" class="continuar" hidden></a>
+      <div class="largura">
+        <details class="sobre">
+          <summary>Como funciona o curso</summary>
+          <div class="sobre-dentro">
+            <ol class="passos">
+              <li><b>Ouça a aula.</b> Dá para estudar no ônibus ou caminhando. Quando a narradora pedir, repita em voz alta.</li>
+              <li><b>Leia o resumo.</b> Cada aula tem a teoria em uma página, que pode ser impressa ou salva em PDF.</li>
+              <li><b>Siga o roteiro.</b> Tudo o que é falado está escrito, para conferir o que você não entendeu.</li>
+            </ol>
+            <h3>Quem fala</h3>
+            <ul class="elenco">
+              <li class="voz-narrador"><span aria-hidden="true">D</span><div><b>Dora</b>Narradora, explica em português</div></li>
+              <li class="voz-lucia"><span aria-hidden="true">L</span><div><b>Lucía</b>Espanhol de Buenos Aires</div></li>
+              <li class="voz-martin"><span aria-hidden="true">M</span><div><b>Martín</b>Espanhol de Rosario</div></li>
+              <li class="voz-diego"><span aria-hidden="true">D</span><div><b>Diego</b>Espanhol de Madri, para comparar</div></li>
+            </ul>
+            <p class="nota">As vozes são geradas por computador (Kokoro e Qwen3-TTS) e o material ainda não passou por revisão de um falante nativo.</p>
+          </div>
+        </details>
 
-      <form id="filtros" class="filtros" role="search">
-        <label class="so-leitor" for="busca">Buscar aula por título ou número</label>
-        <input id="busca" type="search" placeholder="Buscar por título ou número" autocomplete="off" enterkeyhint="search">
-        <div class="fichas" role="group" aria-label="Filtrar por fase">
-          <button type="button" class="ficha" data-fase="0" aria-pressed="true">Todas</button>
-          <button type="button" class="ficha" data-fase="1" aria-pressed="false">Básico</button>
-          <button type="button" class="ficha" data-fase="2" aria-pressed="false">Intermediário</button>
-          <button type="button" class="ficha" data-fase="3" aria-pressed="false">Avançado</button>
-        </div>
-        <label class="so-leitor" for="filtro-modulo">Filtrar por módulo</label>
-        <select id="filtro-modulo"></select>
-        <label class="alternar">
-          <input id="so-disponiveis" type="checkbox">
-          <span>Só aulas disponíveis</span>
-        </label>
-      </form>
+        <h2 id="titulo-lista" class="titulo-lista" tabindex="-1">Aulas</h2>
 
-      <p id="resultado" class="so-leitor" role="status"></p>
-      <div id="lista"></div>
+        <form id="filtros" class="filtros" role="search">
+          <label class="so-leitor" for="busca">Buscar aula por título ou número</label>
+          <input id="busca" type="search" placeholder="Buscar por título ou número" autocomplete="off" enterkeyhint="search">
+          <div class="fichas" role="group" aria-label="Filtrar por fase">
+            <button type="button" class="ficha" data-fase="0" aria-pressed="true">Todas</button>
+            <button type="button" class="ficha" data-fase="1" aria-pressed="false">Básico</button>
+            <button type="button" class="ficha" data-fase="2" aria-pressed="false">Intermediário</button>
+            <button type="button" class="ficha" data-fase="3" aria-pressed="false">Avançado</button>
+          </div>
+          <label class="so-leitor" for="filtro-modulo">Filtrar por módulo</label>
+          <select id="filtro-modulo"></select>
+          <label class="alternar">
+            <input id="so-disponiveis" type="checkbox">
+            <span>Só aulas disponíveis</span>
+          </label>
+        </form>
+
+        <p id="resultado" class="so-leitor" role="status"></p>
+        <div id="lista-aulas"></div>
+      </div>
     </section>
 
     <!-- Aula -->
-    <article id="vista-aula" hidden>
+    <article id="vista-aula" class="largura leitura" hidden>
       <a class="voltar" href="#lista">Todas as aulas</a>
 
       <header class="cabeca-aula">
@@ -70,13 +109,13 @@
         </div>
       </header>
 
-      <nav class="vizinhas" aria-label="Aula anterior e próxima">
-        <a id="anterior" class="botao">Anterior</a>
-        <a id="proxima" class="botao">Próxima</a>
-      </nav>
-
-      <button id="concluir" type="button" class="botao concluir" aria-pressed="false">Marcar como concluída</button>
       <button id="ouvir-esta" type="button" class="botao ouvir-esta" hidden>Ouvir esta aula</button>
+
+      <div class="acoes">
+        <a id="anterior" class="botao">Anterior</a>
+        <button id="concluir" type="button" class="botao concluir" aria-pressed="false">Marcar como concluída</button>
+        <a id="proxima" class="botao">Próxima</a>
+      </div>
 
       <div class="abas" role="tablist" aria-label="Material da aula">
         <button type="button" role="tab" id="aba-resumo" aria-controls="painel-resumo" aria-selected="true">Resumo (1 pág.)</button>
@@ -93,7 +132,7 @@
     </article>
   </main>
 
-  <footer class="rodape">
+  <footer class="rodape largura">
     <a href="https://github.com/marceloasl99/espanhol-aulas-para-it" rel="noopener">Código e roteiros no GitHub</a>
     <button id="zerar" type="button" class="botao-texto">Zerar progresso</button>
   </footer>
