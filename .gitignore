@@ -1,0 +1,10 @@
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+.ignore
+
+# Áudios: ficam hospedados fora do repositório (ver docs/AUDIO.md).
+/audios/
+
+# Python
+__pycache__/
+*.pyc

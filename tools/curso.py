@@ -1,0 +1,515 @@
+#!/usr/bin/env python3
+"""Ferramentas do curso de espanhol em áudio (somente biblioteca padrão).
+
+    python tools/curso.py indice
+    python tools/curso.py validar [N ...]
+
+--raiz <pasta> usa outra raiz de projeto (usado nos testes). Sem ele, a raiz é
+a pasta pai da pasta onde está este script.
+"""
+import argparse
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
+RAIZ_PADRAO = Path(__file__).resolve().parent.parent
+TOTAL_AULAS = 120
+
+PALAVRA = re.compile(r"[0-9A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'][0-9A-Za-zÀ-ÖØ-öø-ÿ]+)*")
+SEPARADOR = re.compile(r"\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?")
+
+RE_TITULO = re.compile(r"^# Aula (\d{3}) — (.+)$")
+RE_BLOCO = re.compile(r"^## Bloco (\d+) — (.+)$")
+RE_PAUSA = re.compile(r"^\[PAUSA (\d+)s\]$")
+RE_FALA = re.compile(
+    r"^\[(NARRADOR\|pt-BR|LUCÍA\|es-AR|MARTÍN\|es-AR|DIEGO\|es-ES)\] (\[LENTO\] )?(.*)$"
+)
+RE_ITEM = re.compile(r"^(\d+)\.\s")
+
+RE_FASE = re.compile(r"^# .*?FASE (\d+): NÍVEL [^(]*\((.+?)\).*?\(Aulas (\d+)–(\d+)\)")
+RE_MODULO = re.compile(r"^### Módulo (\d+): (.+) \(Aulas (\d+)–(\d+)\)$")
+RE_AULA = re.compile(r"^\d+\.\s+\*\*Aula (\d+):\*\*\s*(.*)$")
+
+FASES_NOME = {1: "Básico", 2: "Intermediário", 3: "Avançado IT/OT"}
+BLOCOS = ["Conceito do dia", "Exemplos e contraste", "Diálogo", "Treino ativo", "Desafio rápido"]
+CABECALHOS_ROTEIRO = [f"## Bloco {i} — {nome}" for i, nome in enumerate(BLOCOS, 1)]
+CABECALHOS_APOIO = [
+    "## 📌 Resumo da regra",
+    "## 🇦🇷 vs. 🇪🇸 Tabela rápida",
+    "## 💬 5 frases de ouro",
+    "## ⚠️ Alerta de portunhol",
+    "## ✍️ Mini-treino",
+]
+CARACTERES_PROIBIDOS = set("*_`#|[]()")
+
+
+# ---------------------------------------------------------------- caminhos
+
+def fase_de(n):
+    return 1 if n <= 50 else (2 if n <= 90 else 3)
+
+
+def modulo_de(n):
+    return (n - 1) // 10 + 1
+
+
+def caminho_roteiro(raiz, n):
+    return raiz / "roteiros" / f"modulo-{modulo_de(n):02d}" / f"aula-{n:03d}-roteiro.md"
+
+
+def caminho_apoio(raiz, n):
+    return raiz / "apoio" / f"modulo-{modulo_de(n):02d}" / f"aula-{n:03d}-apoio.md"
+
+
+def caminho_audio(raiz, n):
+    return raiz / "audios" / f"modulo-{modulo_de(n):02d}" / f"aula-{n:03d}.mp3"
+
+
+def ler_linhas(caminho):
+    with open(caminho, encoding="utf-8") as f:
+        texto = f.read()
+    if texto.startswith("\ufeff"):
+        texto = texto[1:]
+    return [unicodedata.normalize("NFC", linha) for linha in texto.split("\n")]
+
+
+def erro(probs, origem, linha, msg):
+    probs.append(("ERRO", origem, linha, msg))
+
+
+def aviso(probs, origem, linha, msg):
+    probs.append(("AVISO", origem, linha, msg))
+
+
+def tem_emoji(texto):
+    return any(ord(c) >= 0x1F000 or 0x2600 <= ord(c) <= 0x27BF for c in texto)
+
+
+# ---------------------------------------------------------------- roteiro
+
+def analisar_roteiro(n, linhas, probs):
+    """Lê um roteiro, acrescenta erros/avisos em probs e devolve as estatísticas."""
+    falas, pausas, cabecalhos, titulos = [], [], [], []
+    primeira = None
+    bloco = 0
+
+    for i, bruta in enumerate(linhas, 1):
+        l = bruta.strip()
+        if not l:
+            continue
+        if primeira is None:
+            primeira = i
+        if l.startswith("# "):
+            titulos.append((i, l))
+            continue
+        if l.startswith("## "):
+            cabecalhos.append((i, l))
+            m = RE_BLOCO.match(l)
+            if m:
+                bloco = int(m.group(1))
+            continue
+        m = RE_PAUSA.match(l)
+        if m:
+            pausas.append({"linha": i, "bloco": bloco, "seg": int(m.group(1))})
+            continue
+        m = RE_FALA.match(l)
+        texto = (m.group(3) or "").strip() if m else ""
+        if not m or not texto:
+            erro(probs, "roteiro", i, f'linha inválida (não é título, bloco, pausa nem fala): "{l[:60]}"')
+            continue
+
+        voz, _, lang = m.group(1).partition("|")
+        lento = m.group(2) is not None
+        palavras = len(PALAVRA.findall(texto))
+        falas.append({"linha": i, "voz": voz, "lang": lang, "lento": lento, "palavras": palavras})
+
+        sujos = sorted({c for c in texto if c in CARACTERES_PROIBIDOS})
+        if sujos:
+            erro(probs, "roteiro", i, f"caractere não permitido na fala: {' '.join(sujos)}")
+        if tem_emoji(texto):
+            erro(probs, "roteiro", i, "emoji na fala")
+        if palavras > 45:
+            aviso(probs, "roteiro", i, f"fala com {palavras} palavras (máximo 45)")
+        if voz == "NARRADOR" and ("¿" in texto or "¡" in texto):
+            aviso(probs, "roteiro", i, "narrador fala espanhol (¿ ou ¡ na fala do narrador)")
+        if re.search(r"[0-9]", texto):
+            aviso(probs, "roteiro", i, "número em algarismo; escreva por extenso")
+
+    # Regra 1: título
+    if not titulos:
+        erro(probs, "roteiro", None, "falta o título `# Aula NNN — título`")
+    else:
+        for i, _ in titulos[1:]:
+            erro(probs, "roteiro", i, "título repetido (só pode haver um)")
+        i, l = titulos[0]
+        m = RE_TITULO.match(l)
+        if not m:
+            erro(probs, "roteiro", i, "título fora do formato `# Aula NNN — título`")
+        elif int(m.group(1)) != n:
+            erro(probs, "roteiro", i, f"título diz Aula {m.group(1)}, mas o arquivo é a Aula {n:03d}")
+        if i != primeira:
+            erro(probs, "roteiro", i, "o título precisa ser a primeira linha não vazia")
+
+    # Regra 2: cabeçalhos de bloco
+    for i, l in cabecalhos:
+        if l not in CABECALHOS_ROTEIRO:
+            erro(probs, "roteiro", i, f'cabeçalho de bloco não permitido: "{l[:60]}"')
+    ordem = [l for _, l in cabecalhos if l in CABECALHOS_ROTEIRO]
+    if ordem != CABECALHOS_ROTEIRO:
+        erro(probs, "roteiro", None, "os 5 blocos devem aparecer uma vez cada, nesta ordem")
+
+    # Estatísticas
+    narrador = sum(f["palavras"] for f in falas if f["voz"] == "NARRADOR")
+    es_normal = sum(f["palavras"] for f in falas if f["lang"].startswith("es") and not f["lento"])
+    es_lento = sum(f["palavras"] for f in falas if f["lang"].startswith("es") and f["lento"])
+    espanhol = es_normal + es_lento
+    total = sum(f["palavras"] for f in falas)
+    seg_pausas = sum(p["seg"] for p in pausas)
+    seg = narrador / 145 * 60 + es_normal / 150 * 60 + es_lento / 100 * 60 + seg_pausas + 0.5 * len(falas)
+    minutos = seg / 60
+
+    # Regra 5: duração
+    if not 15 <= minutos <= 25:
+        erro(probs, "roteiro", None, f"duração estimada {minutos:.2f} min; deve ficar entre 15 e 25")
+
+    # Regra 6: pausas por bloco
+    for bloco_n, minimo in ((4, 6), (5, 3)):
+        qtd = sum(1 for p in pausas if p["bloco"] == bloco_n)
+        if qtd < minimo:
+            erro(probs, "roteiro", None, f"Bloco {bloco_n} tem {qtd} pausas; mínimo {minimo}")
+
+    fase = fase_de(n)
+
+    # Aviso 7: total de palavras por fase
+    lo, hi = (1800, 2400) if fase == 1 else (2000, 3000)
+    if not lo <= total <= hi:
+        aviso(probs, "roteiro", None, f"{total} palavras no roteiro; fase {fase} pede {lo}–{hi}")
+
+    # Aviso 10: narrador na fase 3
+    if fase == 3 and total and narrador > 0.10 * total:
+        aviso(probs, "roteiro", None,
+              f"narrador fala {narrador} de {total} palavras ({narrador / total:.0%}); fase 3 pede até 10%")
+
+    # Aviso 11: Diego
+    if not any(f["voz"] == "DIEGO" for f in falas):
+        aviso(probs, "roteiro", None, "a voz DIEGO|es-ES não aparece nesta aula")
+
+    return {
+        "total": total,
+        "narrador": narrador,
+        "espanhol": espanhol,
+        "pausas": len(pausas),
+        "seg": seg,
+        "minutos": minutos,
+        "minutos_arred": round(minutos),
+    }
+
+
+# ---------------------------------------------------------------- apoio
+
+def analisar_apoio(n, linhas, probs):
+    """Lê um apoio (cheat sheet), acrescenta erros em probs e devolve o total de palavras."""
+    total = 0
+    cabecalhos = []
+    secoes = {}
+    linha_cab = {}
+    atual = None
+    primeira = None
+
+    for i, bruta in enumerate(linhas, 1):
+        l = bruta.strip()
+        if l and primeira is None:
+            primeira = (i, l)
+        if not SEPARADOR.fullmatch(l):
+            total += len(PALAVRA.findall(l))
+        if l.startswith("## "):
+            cabecalhos.append((i, l))
+            linha_cab.setdefault(l, i)
+            secoes.setdefault(l, [])
+            atual = l
+            continue
+        if atual is not None:
+            secoes[atual].append((i, l))
+
+    # Regra A: primeira linha
+    if primeira is None:
+        erro(probs, "apoio", None, "arquivo vazio")
+    else:
+        i, l = primeira
+        m = RE_TITULO.match(l)
+        if not m or int(m.group(1)) != n:
+            erro(probs, "apoio", i, "a primeira linha deve ser `# Aula NNN — título` com o número desta aula")
+
+    # Regra C: limite de palavras
+    if total > 350:
+        erro(probs, "apoio", None, f"{total} palavras no apoio (máximo 350)")
+
+    # Regra B: cinco seções, nesta ordem
+    for i, l in cabecalhos:
+        if l not in CABECALHOS_APOIO:
+            erro(probs, "apoio", i, f'seção não permitida: "{l[:60]}"')
+    if [l for _, l in cabecalhos if l in CABECALHOS_APOIO] != CABECALHOS_APOIO:
+        erro(probs, "apoio", None, "as 5 seções devem aparecer uma vez cada, nesta ordem")
+
+    def secao(titulo):
+        if titulo not in secoes:
+            erro(probs, "apoio", None, f'seção "{titulo[3:]}" ausente')
+            return None
+        return secoes[titulo]
+
+    # Regra D: tabela rápida
+    s = secao(CABECALHOS_APOIO[1])
+    if s is not None:
+        tabela = []
+        for i, l in s:
+            if l.startswith("|"):
+                if tabela and i != tabela[-1][0] + 1:
+                    break
+                tabela.append((i, l))
+            elif tabela:
+                break
+        cab_linha = linha_cab.get(CABECALHOS_APOIO[1])
+        if not tabela:
+            erro(probs, "apoio", cab_linha, "a seção Tabela rápida não tem tabela em pipe (linhas com |)")
+        else:
+            i0, cabecalho = tabela[0]
+            if not ("Argentina" in cabecalho and "Espanha" in cabecalho):
+                erro(probs, "apoio", i0, "o cabeçalho da tabela precisa citar Argentina e Espanha")
+            if len(tabela) < 2 or not SEPARADOR.fullmatch(tabela[1][1]):
+                erro(probs, "apoio", tabela[1][0] if len(tabela) > 1 else i0,
+                     "tabela sem linha separadora (| :--- | :--- |)")
+            dados = [r for r in tabela[1:] if not SEPARADOR.fullmatch(r[1])]
+            if len(dados) > 7:
+                erro(probs, "apoio", i0, f"tabela com {len(dados)} linhas de dados (máximo 7)")
+
+    # Regra E: 5 frases de ouro
+    s = secao(CABECALHOS_APOIO[2])
+    if s is not None:
+        nums = []
+        for _, l in s:
+            m = RE_ITEM.match(l)
+            if m:
+                nums.append(int(m.group(1)))
+        if nums != [1, 2, 3, 4, 5]:
+            erro(probs, "apoio", linha_cab.get(CABECALHOS_APOIO[2]),
+                 f"'5 frases de ouro' precisa de 5 itens numerados de 1 a 5 (encontrados: {len(nums)})")
+
+    # Regra E: mini-treino
+    s = secao(CABECALHOS_APOIO[4])
+    if s is not None:
+        nums = []
+        for _, l in s:
+            m = RE_ITEM.match(l)
+            if m:
+                nums.append(int(m.group(1)))
+        if nums != [1, 2, 3]:
+            erro(probs, "apoio", linha_cab.get(CABECALHOS_APOIO[4]),
+                 f"'Mini-treino' precisa de 3 itens numerados de 1 a 3 (encontrados: {len(nums)})")
+        if not any(l.startswith("**Gabarito:**") for _, l in s):
+            erro(probs, "apoio", linha_cab.get(CABECALHOS_APOIO[4]), "falta a linha **Gabarito:** no mini-treino")
+
+    # Regra F: alerta de portunhol
+    s = secao(CABECALHOS_APOIO[3])
+    if s is not None:
+        itens = [l for _, l in s if l.startswith("- ")]
+        if not 1 <= len(itens) <= 2:
+            erro(probs, "apoio", linha_cab.get(CABECALHOS_APOIO[3]),
+                 f"alerta de portunhol com {len(itens)} itens (esperado 1 ou 2)")
+
+    return total
+
+
+# ---------------------------------------------------------------- comandos
+
+def validar_aula(raiz, n):
+    cr, ca = caminho_roteiro(raiz, n), caminho_apoio(raiz, n)
+    tem_r, tem_a = cr.is_file(), ca.is_file()
+    probs = []
+    est = None
+    palavras_apoio = None
+    if not tem_r and not tem_a:
+        erro(probs, "geral", None, "nenhum arquivo (nem roteiro, nem apoio)")
+    if tem_r:
+        try:
+            est = analisar_roteiro(n, ler_linhas(cr), probs)
+        except (OSError, UnicodeDecodeError) as e:
+            erro(probs, "roteiro", None, f"não consegui ler o arquivo: {e}")
+    if tem_a:
+        try:
+            palavras_apoio = analisar_apoio(n, ler_linhas(ca), probs)
+        except (OSError, UnicodeDecodeError) as e:
+            erro(probs, "apoio", None, f"não consegui ler o arquivo: {e}")
+    if tem_r and not tem_a:
+        erro(probs, "apoio", None, "arquivo ausente (existe roteiro)")
+    if tem_a and not tem_r:
+        erro(probs, "roteiro", None, "arquivo ausente (existe apoio)")
+    return tem_r, est, tem_a, palavras_apoio, probs
+
+
+def cmd_validar(raiz, numeros):
+    if numeros:
+        try:
+            alvo = sorted({int(x) for x in numeros})
+        except ValueError:
+            print(f"Número de aula inválido: {' '.join(numeros)}")
+            return 1
+        for n in alvo:
+            if not 1 <= n <= TOTAL_AULAS:
+                print(f"Aula fora de 1 a {TOTAL_AULAS}: {n}")
+                return 1
+    else:
+        alvo = [n for n in range(1, TOTAL_AULAS + 1)
+                if caminho_roteiro(raiz, n).is_file() or caminho_apoio(raiz, n).is_file()]
+        if not alvo:
+            print("Nenhuma aula encontrada (não há roteiros nem apoios).")
+            return 0
+
+    total_erros = total_avisos = 0
+    for n in alvo:
+        tem_r, est, tem_a, pap, probs = validar_aula(raiz, n)
+        if est:
+            resumo = (f"Aula {n:03d} | {est['total']} palavras | narrador {est['narrador']} | "
+                      f"espanhol {est['espanhol']} | pausas {est['pausas']} | ~{est['minutos_arred']} min")
+        elif tem_r:
+            resumo = f"Aula {n:03d} | roteiro ilegível"
+        else:
+            resumo = f"Aula {n:03d} | sem roteiro"
+        if pap is not None:
+            resumo += f" | apoio {pap} palavras"
+        print(resumo)
+        if not probs:
+            print("  sem erros nem avisos")
+        for nivel, origem, linha, msg in probs:
+            lugar = f" linha {linha}:" if linha else ""
+            print(f"  {nivel:<5} [{origem}]{lugar} {msg}")
+        total_erros += sum(1 for p in probs if p[0] == "ERRO")
+        total_avisos += sum(1 for p in probs if p[0] == "AVISO")
+
+    print(f"\n{len(alvo)} aula(s) validada(s): {total_erros} erro(s), {total_avisos} aviso(s).")
+    return 1 if total_erros else 0
+
+
+def limpar_titulo(texto):
+    t = texto.replace("**", "").replace("*", "").replace("`", "").strip()
+    if t.endswith("."):
+        t = t[:-1].rstrip()
+    return t
+
+
+def cmd_indice(raiz):
+    try:
+        linhas = ler_linhas(raiz / "PLANO_CURSO.md")
+    except OSError as e:
+        print(f"Não consegui ler PLANO_CURSO.md: {e}")
+        return 1
+
+    fases, modulos, lidas = [], [], []
+    fase_atual = None
+    for i, bruta in enumerate(linhas, 1):
+        l = bruta.strip()
+        m = RE_FASE.match(l)
+        if m:
+            fase_atual = int(m.group(1))
+            fases.append({"id": fase_atual, "nome": FASES_NOME.get(fase_atual, "?"),
+                          "nivel": m.group(2), "de": int(m.group(3)), "ate": int(m.group(4))})
+            continue
+        m = RE_MODULO.match(l)
+        if m:
+            modulos.append({"id": int(m.group(1)), "fase": fase_atual, "titulo": m.group(2).strip(),
+                            "de": int(m.group(3)), "ate": int(m.group(4))})
+            continue
+        m = RE_AULA.match(l)
+        if m:
+            lidas.append((i, int(m.group(1)), limpar_titulo(m.group(2))))
+
+    problemas = []
+    if [f["id"] for f in fases] != [1, 2, 3]:
+        problemas.append(f"esperava 3 fases, achei {len(fases)}")
+    if [m["id"] for m in modulos] != list(range(1, 13)):
+        problemas.append(f"esperava 12 módulos, achei {len(modulos)}")
+    ns = [n for _, n, _ in lidas]
+    if len(ns) != TOTAL_AULAS or sorted(ns) != list(range(1, TOTAL_AULAS + 1)):
+        faltam = sorted(set(range(1, TOTAL_AULAS + 1)) - set(ns))
+        repetidas = sorted({n for n in ns if ns.count(n) > 1})
+        problemas.append(f"esperava 120 aulas numeradas 1 a 120; achei {len(ns)}"
+                         f" (faltam: {faltam or 'nenhuma'}; repetidas: {repetidas or 'nenhuma'})")
+    for f in fases:
+        if (f["de"], f["ate"]) != {1: (1, 50), 2: (51, 90), 3: (91, 120)}.get(f["id"], (0, 0)):
+            problemas.append(f"fase {f['id']} com intervalo inesperado {f['de']}–{f['ate']}")
+    if problemas:
+        for p in problemas:
+            print(f"ERRO: {p}")
+        return 1
+
+    aulas = []
+    for i, n, titulo in sorted(lidas, key=lambda x: x[1]):
+        mod = next((m for m in modulos if m["de"] <= n <= m["ate"]), None)
+        fase = next((f for f in fases if f["de"] <= n <= f["ate"]), None)
+        if mod is None or fase is None or mod["fase"] != fase["id"]:
+            problemas.append(f"aula {n} (linha {i}) não bate com módulo/fase do cabeçalho")
+            continue
+        cr, ca, cau = caminho_roteiro(raiz, n), caminho_apoio(raiz, n), caminho_audio(raiz, n)
+        minutos = None
+        if cr.is_file():
+            minutos = analisar_roteiro(n, ler_linhas(cr), [])["minutos_arred"]
+        aulas.append({
+            "n": n,
+            "modulo": mod["id"],
+            "fase": fase["id"],
+            "titulo": titulo,
+            "apoio": ca.relative_to(raiz).as_posix(),
+            "temApoio": ca.is_file(),
+            "roteiro": cr.relative_to(raiz).as_posix(),
+            "temRoteiro": cr.is_file(),
+            "audio": f"modulo-{modulo_de(n):02d}/aula-{n:03d}.mp3",
+            "temAudio": cau.is_file(),
+            "minutos": minutos,
+        })
+    if problemas:
+        for p in problemas:
+            print(f"ERRO: {p}")
+        return 1
+
+    indice = {
+        "fases": [{"id": f["id"], "nome": f["nome"], "nivel": f["nivel"], "de": f["de"], "ate": f["ate"]}
+                  for f in fases],
+        "modulos": [{"id": m["id"], "fase": m["fase"], "titulo": m["titulo"], "de": m["de"], "ate": m["ate"]}
+                    for m in modulos],
+        "aulas": aulas,
+    }
+    with open(raiz / "aulas.json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(indice, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+    com_apoio = sum(1 for a in aulas if a["temApoio"])
+    com_roteiro = sum(1 for a in aulas if a["temRoteiro"])
+    com_audio = sum(1 for a in aulas if a["temAudio"])
+    print(f"OK: {len(fases)} fases, {len(modulos)} módulos, {len(aulas)} aulas. "
+          f"Com apoio: {com_apoio}, com roteiro: {com_roteiro}, com áudio: {com_audio}. "
+          f"Gravado em aulas.json")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Ferramentas do curso de espanhol em áudio.")
+    sub = ap.add_subparsers(dest="comando", required=True)
+    p1 = sub.add_parser("indice", help="gera aulas.json a partir do PLANO_CURSO.md")
+    p1.add_argument("--raiz", help="pasta raiz do projeto (padrão: pasta pai de tools/)")
+    p2 = sub.add_parser("validar", help="valida roteiros e apoios")
+    p2.add_argument("numeros", nargs="*", help="números das aulas (padrão: todas que têm arquivo)")
+    p2.add_argument("--raiz", help="pasta raiz do projeto (padrão: pasta pai de tools/)")
+    args = ap.parse_args()
+
+    raiz = Path(args.raiz).resolve() if args.raiz else RAIZ_PADRAO
+    if args.comando == "indice":
+        return cmd_indice(raiz)
+    return cmd_validar(raiz, args.numeros)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
