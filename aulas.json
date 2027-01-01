@@ -128,12 +128,12 @@
    "fase": 1,
    "titulo": "Consoantes que enganam brasileiros: J, G, R/RR, Z/C (seseo argentino vs. distinción espanhola), Ñ e dois vícios de sotaque: TI/DI e L final",
    "apoio": "apoio/modulo-01/aula-002-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-002-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-002.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 3,
@@ -141,12 +141,12 @@
    "fase": 1,
    "titulo": "Cumprimentos, despedidas e apresentações pessoais (formal e informal)",
    "apoio": "apoio/modulo-01/aula-003-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-003-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-003.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 4,
@@ -154,12 +154,12 @@
    "fase": 1,
    "titulo": "Pronomes pessoais: Entendendo Yo, Vos, Tú, Usted, Nosotros, Ustedes e Vosotros",
    "apoio": "apoio/modulo-01/aula-004-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-004-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-004.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 5,
@@ -167,12 +167,12 @@
    "fase": 1,
    "titulo": "Os verbos SER e ESTAR: Conjugação no presente (incluindo vos sos) e quando usar cada um",
    "apoio": "apoio/modulo-01/aula-005-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-005-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-005.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 6,
@@ -180,12 +180,12 @@
    "fase": 1,
    "titulo": "O verbo HAY (haver/existir) vs. ESTÁ/ESTÁN — descrevendo lugares e ambientes",
    "apoio": "apoio/modulo-01/aula-006-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-006-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-006.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 7,
@@ -193,12 +193,12 @@
    "fase": 1,
    "titulo": "Artigos definidos e indefinidos (el, la, los, las, un, una) e o artigo neutro LO",
    "apoio": "apoio/modulo-01/aula-007-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-007-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-007.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 8,
@@ -206,12 +206,12 @@
    "fase": 1,
    "titulo": "Gênero e número: Palavras que mudam de gênero do português para o espanhol (el viaje, la leche, el puente, la computadora)",
    "apoio": "apoio/modulo-01/aula-008-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-008-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-008.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 20
   },
   {
    "n": 9,
@@ -219,12 +219,12 @@
    "fase": 1,
    "titulo": "Números, datas, meses, dias da semana e como falar as horas em espanhol",
    "apoio": "apoio/modulo-01/aula-009-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-009-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-009.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 20
   },
   {
    "n": 10,
@@ -232,12 +232,12 @@
    "fase": 1,
    "titulo": "Revisão prática do Módulo 1: Apresentando-se e falando dados básicos sem cair no portunhol",
    "apoio": "apoio/modulo-01/aula-010-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-01/aula-010-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-01/aula-010.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 11,
@@ -245,12 +245,12 @@
    "fase": 1,
    "titulo": "Presente regular (verbos terminados em -AR): Trabajar, hablar, escuchar — e a regra de ouro do voseo argentino",
    "apoio": "apoio/modulo-02/aula-011-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-011-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-011.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 12,
@@ -258,12 +258,12 @@
    "fase": 1,
    "titulo": "Presente regular (verbos terminados em -ER e -IR): Comer, aprender, vivir, escribir",
    "apoio": "apoio/modulo-02/aula-012-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-012-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-012.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 13,
@@ -271,12 +271,12 @@
    "fase": 1,
    "titulo": "Verbos irregulares essenciais (Parte 1): Tener, Hacer, Ir, Venir",
    "apoio": "apoio/modulo-02/aula-013-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-013-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-013.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 14,
@@ -284,12 +284,12 @@
    "fase": 1,
    "titulo": "Verbos irregulares essenciais (Parte 2): Poder, Querer, Saber, Conocer, Decir",
    "apoio": "apoio/modulo-02/aula-014-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-014-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-014.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 15,
@@ -297,12 +297,12 @@
    "fase": 1,
    "titulo": "Verbos com mudança vocálica (E→IE, O→UE): Empezar, entender, volver, dormir (e como o voseo facilita a vida)",
    "apoio": "apoio/modulo-02/aula-015-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-015-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-015.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 16,
@@ -310,12 +310,12 @@
    "fase": 1,
    "titulo": "Verbos reflexivos (levantarse, llamarse, conectarse, darse cuenta) para falar da rotina diária",
    "apoio": "apoio/modulo-02/aula-016-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-016-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-016.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 17,
@@ -323,12 +323,12 @@
    "fase": 1,
    "titulo": "Verbos como GUSTAR, encantar, interesar, parecer e faltar (por que não se diz \"yo gusto\")",
    "apoio": "apoio/modulo-02/aula-017-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-017-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-017.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 18,
@@ -336,12 +336,12 @@
    "fase": 1,
    "titulo": "Perguntas essenciais: ¿Qué?, ¿Cuál?, ¿Quién?, ¿Dónde?, ¿Cuándo?, ¿Por qué? e ¿Cuánto?",
    "apoio": "apoio/modulo-02/aula-018-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-018-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-018.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 19,
@@ -349,12 +349,12 @@
    "fase": 1,
    "titulo": "Falando da rotina de trabalho e transporte: Do café da manhã ao trajeto de ônibus",
    "apoio": "apoio/modulo-02/aula-019-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-019-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-019.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 20,
@@ -362,12 +362,12 @@
    "fase": 1,
    "titulo": "Revisão prática do Módulo 2: Descrevendo um dia inteiro no presente",
    "apoio": "apoio/modulo-02/aula-020-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-02/aula-020-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-02/aula-020.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 20
   },
   {
    "n": 21,
@@ -375,12 +375,12 @@
    "fase": 1,
    "titulo": "MUY vs. MUCHO: Nunca mais erre a diferença entre intensidade e quantidade",
    "apoio": "apoio/modulo-03/aula-021-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-021-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-021.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 22,
@@ -388,12 +388,12 @@
    "fase": 1,
    "titulo": "POR vs. PARA: As regras práticas que resolvem 90% das dúvidas",
    "apoio": "apoio/modulo-03/aula-022-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-022-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-022.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 23,
@@ -401,12 +401,12 @@
    "fase": 1,
    "titulo": "Preposições de lugar e tempo: En, a, de, desde, hasta, hacia, entre, sobre",
    "apoio": "apoio/modulo-03/aula-023-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-023-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-023.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 24,
@@ -414,12 +414,12 @@
    "fase": 1,
    "titulo": "Possessivos (mi, tu, su, nuestro) e demonstrativos (este, ese, aquel / acá, ahí, allá)",
    "apoio": "apoio/modulo-03/aula-024-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-024-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-024.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 25,
@@ -427,12 +427,12 @@
    "fase": 1,
    "titulo": "Pronomes de Objeto Direto (lo, la, los, las): Substituindo substantivos com naturalidade",
    "apoio": "apoio/modulo-03/aula-025-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-025-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-025.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 26,
@@ -440,12 +440,12 @@
    "fase": 1,
    "titulo": "Pronomes de Objeto Indireto (me, te, le, nos, les): \"Te mando el archivo\", \"Le digo al equipo\"",
    "apoio": "apoio/modulo-03/aula-026-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-026-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-026.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 27,
@@ -453,12 +453,12 @@
    "fase": 1,
    "titulo": "Falsos Cognatos Clássicos (Parte 1): Acordar, carpeta, oficina, apellido, rato, exquisito",
    "apoio": "apoio/modulo-03/aula-027-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-027-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-027.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 28,
@@ -466,12 +466,12 @@
    "fase": 1,
    "titulo": "Falsos Cognatos Clássicos (Parte 2): Embarazada, borracha, cena, salsa, largo, estafa",
    "apoio": "apoio/modulo-03/aula-028-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-028-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-028.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 29,
@@ -479,12 +479,12 @@
    "fase": 1,
    "titulo": "Comparativos e Superlativos: Más que, menos que, tan... como, mejor, peor, mayor, menor",
    "apoio": "apoio/modulo-03/aula-029-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-029-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-029.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 30,
@@ -492,12 +492,12 @@
    "fase": 1,
    "titulo": "Revisão prática do Módulo 3: Corrigindo os 15 erros mais comuns de brasileiros falando espanhol",
    "apoio": "apoio/modulo-03/aula-030-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-03/aula-030-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-03/aula-030.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 31,
@@ -505,12 +505,12 @@
    "fase": 1,
    "titulo": "No restaurante e no café: Pedindo comida, medialunas, café e a conta (Argentina vs. Espanha)",
    "apoio": "apoio/modulo-04/aula-031-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-031-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-031.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 32,
@@ -518,12 +518,12 @@
    "fase": 1,
    "titulo": "Transporte e direções: Pegando ônibus (colectivo/autobús), metrô (subte/metro), táxi e pedindo endereços",
    "apoio": "apoio/modulo-04/aula-032-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-032-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-032.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 33,
@@ -531,12 +531,12 @@
    "fase": 1,
    "titulo": "Aeroporto, hotel e viagens a trabalho: Check-in, imigração e imprevistos de viagem",
    "apoio": "apoio/modulo-04/aula-033-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-033-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-033.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 34,
@@ -544,12 +544,12 @@
    "fase": 1,
    "titulo": "Compras, dinheiro e pagamentos: Preços, cartão, troco e negociando em lojas",
    "apoio": "apoio/modulo-04/aula-034-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-034-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-034.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 35,
@@ -557,12 +557,12 @@
    "fase": 1,
    "titulo": "Saúde e bem-estar: Falando de sintomas, farmácia e explicando que não está se sentindo bem",
    "apoio": "apoio/modulo-04/aula-035-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-035-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-035.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 36,
@@ -570,12 +570,12 @@
    "fase": 1,
    "titulo": "Família, amigos e hobbies: Descrevendo pessoas (físico e personalidade) e tempo livre",
    "apoio": "apoio/modulo-04/aula-036-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-036-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-036.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 37,
@@ -583,12 +583,12 @@
    "fase": 1,
    "titulo": "Clima, estações do ano e a casa: Descrevendo ambientes e o tempo lá fora",
    "apoio": "apoio/modulo-04/aula-037-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-037-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-037.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 38,
@@ -596,12 +596,12 @@
    "fase": 1,
    "titulo": "Ao telefone e no WhatsApp: Atendendo ligações, deixando recados e soletrando e-mails/nomes",
    "apoio": "apoio/modulo-04/aula-038-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-038-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-038.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 39,
@@ -609,12 +609,12 @@
    "fase": 1,
    "titulo": "Pedindo ajuda, favores e esclarecimentos com educação (\"¿Me podrías ayudar?\", \"¿Cómo se dice?\")",
    "apoio": "apoio/modulo-04/aula-039-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-039-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-039.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 40,
@@ -622,12 +622,12 @@
    "fase": 1,
    "titulo": "Revisão prática do Módulo 4: Uma viagem de negócios simulada do aeroporto ao jantar",
    "apoio": "apoio/modulo-04/aula-040-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-04/aula-040-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-04/aula-040.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 41,
@@ -635,12 +635,12 @@
    "fase": 1,
    "titulo": "Futuro próximo (IR A + infinitivo): Falando de planos, metas e próximos passos",
    "apoio": "apoio/modulo-05/aula-041-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-041-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-041.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 42,
@@ -648,12 +648,12 @@
    "fase": 1,
    "titulo": "Gerúndio (Estar + -ando/-iendo): Falando do que está acontecendo agora (\"Estoy revisando el servidor\")",
    "apoio": "apoio/modulo-05/aula-042-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-042-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-042.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 43,
@@ -661,12 +661,12 @@
    "fase": 1,
    "titulo": "Pretérito Indefinido (Passado simples — Regulares): Ações concluídas no passado (ayer trabajé, hablé, comí)",
    "apoio": "apoio/modulo-05/aula-043-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-043-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-043.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 44,
@@ -674,12 +674,12 @@
    "fase": 1,
    "titulo": "Pretérito Indefinido (Irregulares mais usados): Fui, estuve, tuve, hice, dije, pude, puse, vine",
    "apoio": "apoio/modulo-05/aula-044-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-044-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-044.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 45,
@@ -687,12 +687,12 @@
    "fase": 1,
    "titulo": "Pretérito Perfecto Compuesto (he trabajado, he hecho): Por que a Espanha usa muito e a Argentina quase não usa",
    "apoio": "apoio/modulo-05/aula-045-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-045-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-045.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 46,
@@ -700,12 +700,12 @@
    "fase": 1,
    "titulo": "Pretérito Imperfecto (trabajaba, tenía, era, iba): Descrevendo hábitos passados e cenários",
    "apoio": "apoio/modulo-05/aula-046-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-046-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-046.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 47,
@@ -713,12 +713,12 @@
    "fase": 1,
    "titulo": "Expressões de tempo no passado e futuro: Ayer, anteayer, la semana pasada, recién, pasado mañana, dentro de poco",
    "apoio": "apoio/modulo-05/aula-047-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-047-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-047.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 48,
@@ -726,12 +726,12 @@
    "fase": 1,
    "titulo": "Contando o que aconteceu: Narrando um imprevisto no trabalho ou no fim de semana",
    "apoio": "apoio/modulo-05/aula-048-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-048-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-048.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 49,
@@ -739,12 +739,12 @@
    "fase": 1,
    "titulo": "Treino de escuta ativa: Entendendo nativos falando sobre o passado e o futuro",
    "apoio": "apoio/modulo-05/aula-049-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-049-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-049.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 50,
@@ -752,12 +752,12 @@
    "fase": 1,
    "titulo": "Revisão Geral do Nível Básico: Diálogo completo misturando presente, passado e futuro",
    "apoio": "apoio/modulo-05/aula-050-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-05/aula-050-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-05/aula-050.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 51,
@@ -778,12 +778,12 @@
    "fase": 2,
    "titulo": "Pretérito Pluscuamperfecto (había hecho, había visto): O passado antes do passado",
    "apoio": "apoio/modulo-06/aula-052-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-052-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-052.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 53,
@@ -791,12 +791,12 @@
    "fase": 2,
    "titulo": "Futuro Simples (hablaré, tendré, haré, podré): Previsões, promessas e suposições (\"¿Qué hora será?\")",
    "apoio": "apoio/modulo-06/aula-053-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-053-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-053.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 54,
@@ -804,12 +804,12 @@
    "fase": 2,
    "titulo": "Imperativo Afirmativo (Argentina vos: vení, decime, hacelo, fijate vs. Espanha tú/vosotros)",
    "apoio": "apoio/modulo-06/aula-054-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-054-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-054.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 55,
@@ -817,12 +817,12 @@
    "fase": 2,
    "titulo": "Imperativo Negativo (no vengas, no digas, no te preocupes) e uso com pronomes",
    "apoio": "apoio/modulo-06/aula-055-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-055-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-055.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 56,
@@ -830,12 +830,12 @@
    "fase": 2,
    "titulo": "Condicional Simples (me gustaría, podría, debería, haría): Polidez, conselhos e hipóteses",
    "apoio": "apoio/modulo-06/aula-056-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-056-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-056.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 57,
@@ -843,12 +843,12 @@
    "fase": 2,
    "titulo": "Perífrases verbais de ouro: Acabar de, volver a, dejar de, llevar + gerúndio, seguir + gerúndio",
    "apoio": "apoio/modulo-06/aula-057-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-057-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-057.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 58,
@@ -856,12 +856,12 @@
    "fase": 2,
    "titulo": "Voz passiva e o uso do \"SE\" impessoal/passivo (\"Se necesita\", \"Se cayó el sistema\", \"Se rompió\")",
    "apoio": "apoio/modulo-06/aula-058-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-058-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-058.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 59,
@@ -869,12 +869,12 @@
    "fase": 2,
    "titulo": "Combinando pronomes (se lo, se la, me lo, te lo): \"Te lo mando ahora\", \"Se lo expliqué ayer\"",
    "apoio": "apoio/modulo-06/aula-059-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-059-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-059.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 60,
@@ -882,12 +882,12 @@
    "fase": 2,
    "titulo": "Revisão prática do Módulo 6: Dando instruções, conselhos e explicando causas e efeitos",
    "apoio": "apoio/modulo-06/aula-060-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-06/aula-060-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-06/aula-060.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 61,
@@ -895,12 +895,12 @@
    "fase": 2,
    "titulo": "Desmistificando o Presente do Subjuntivo: Como conjugar sem sofrimento (a troca de vogais)",
    "apoio": "apoio/modulo-07/aula-061-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-061-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-061.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 62,
@@ -908,12 +908,12 @@
    "fase": 2,
    "titulo": "Subjuntivo para desejos, pedidos e recomendações (\"Quiero que revises...\", \"Te recomiendo que hagas...\")",
    "apoio": "apoio/modulo-07/aula-062-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-062-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-062.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 63,
@@ -921,12 +921,12 @@
    "fase": 2,
    "titulo": "Subjuntivo para dúvidas, opiniões negativas e emoções (\"No creo que sea...\", \"Es importante que sepamos...\")",
    "apoio": "apoio/modulo-07/aula-063-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-063-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-063.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 64,
@@ -934,12 +934,12 @@
    "fase": 2,
    "titulo": "Subjuntivo com expressões de tempo: Cuando + Subjuntivo para o futuro (\"Cuando llegues, avisame\")",
    "apoio": "apoio/modulo-07/aula-064-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-064-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-064.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 65,
@@ -947,12 +947,12 @@
    "fase": 2,
    "titulo": "Imperfecto do Subjuntivo (si tuviera, si pudiera, si fuera): Construindo hipóteses e situações irreais",
    "apoio": "apoio/modulo-07/aula-065-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-065-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-065.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 66,
@@ -960,12 +960,12 @@
    "fase": 2,
    "titulo": "Conectores de contraste e oposição: Sin embargo, aunque, a pesar de, no obstante, en cambio",
    "apoio": "apoio/modulo-07/aula-066-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-066-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-066.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 67,
@@ -973,12 +973,12 @@
    "fase": 2,
    "titulo": "Conectores de causa, consequência e organização: Por lo tanto, así que, ya que, puesto que, en primer lugar",
    "apoio": "apoio/modulo-07/aula-067-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-067-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-067.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 68,
@@ -986,12 +986,12 @@
    "fase": 2,
    "titulo": "Expressando opinião, concordância e discordância educada (\"Estoy de acuerdo\", \"No lo veo así\", \"Depende\")",
    "apoio": "apoio/modulo-07/aula-068-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-068-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-068.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 69,
@@ -999,12 +999,12 @@
    "fase": 2,
    "titulo": "Discurso indireto: Reportando o que outra pessoa disse em uma reunião (\"Me dijo que iba a...\")",
    "apoio": "apoio/modulo-07/aula-069-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-069-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-069.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 70,
@@ -1012,12 +1012,12 @@
    "fase": 2,
    "titulo": "Revisão prática do Módulo 7: Debatendo prós e contras de uma decisão usando subjuntivo e conectores",
    "apoio": "apoio/modulo-07/aula-070-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-07/aula-070-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-07/aula-070.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 71,
@@ -1025,12 +1025,12 @@
    "fase": 2,
    "titulo": "Dicionário de sobrevivência na Argentina (Parte 1): Dale, bárbaro, laburo, quilombo, che, ni hablar, fijate",
    "apoio": "apoio/modulo-08/aula-071-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-071-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-071.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 72,
@@ -1038,12 +1038,12 @@
    "fase": 2,
    "titulo": "Dicionário de sobrevivência na Argentina (Parte 2): Mirá, viste, posta, re, chamuyo, bancar, zafar",
    "apoio": "apoio/modulo-08/aula-072-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-072-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-072.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 73,
@@ -1051,12 +1051,12 @@
    "fase": 2,
    "titulo": "Dicionário de sobrevivência na Espanha: Vale, genial, curro, tío, ordenador, fichero, coger, en plan",
    "apoio": "apoio/modulo-08/aula-073-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-073-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-073.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 74,
@@ -1064,12 +1064,12 @@
    "fase": 2,
    "titulo": "Muletillas (conectores de fala natural) para ganhar tempo enquanto pensa: Bueno, a ver, digamos, o sea, la verdad es que...",
    "apoio": "apoio/modulo-08/aula-074-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-074-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-074.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 75,
@@ -1077,12 +1077,12 @@
    "fase": 2,
    "titulo": "Expressões idiomáticas muito usadas no trabalho (\"Ponerse las pilas\", \"Ir al grano\", \"Dar la cara\", \"Estar al tanto\")",
    "apoio": "apoio/modulo-08/aula-075-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-075-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-075.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 76,
@@ -1090,12 +1090,12 @@
    "fase": 2,
    "titulo": "Pronúncia rápida e reduções reais: Como os argentinos \"comem\" o S final e conectam palavras na fala rápida",
    "apoio": "apoio/modulo-08/aula-076-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-076-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-076.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 77,
@@ -1103,12 +1103,12 @@
    "fase": 2,
    "titulo": "Formalidade vs. Informalidade: Quando usar vos, tú ou usted em ambientes profissionais da América Latina e Espanha",
    "apoio": "apoio/modulo-08/aula-077-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-077-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-077.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 78,
@@ -1116,12 +1116,12 @@
    "fase": 2,
    "titulo": "Humor, ironia e small talk corporativo: Conversa leve antes da reunião (clima, futebol, viagens, mate, café)",
    "apoio": "apoio/modulo-08/aula-078-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-078-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-078.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 79,
@@ -1129,12 +1129,12 @@
    "fase": 2,
    "titulo": "Lidando com mal-entendidos culturais e linguísticos sem constrangimento",
    "apoio": "apoio/modulo-08/aula-079-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-079-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-079.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 80,
@@ -1142,12 +1142,12 @@
    "fase": 2,
    "titulo": "Revisão prática do Módulo 8: Bate-papo natural em velocidade real entre colegas da Argentina e da Espanha",
    "apoio": "apoio/modulo-08/aula-080-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-08/aula-080-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-08/aula-080.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 81,
@@ -1155,12 +1155,12 @@
    "fase": 2,
    "titulo": "Reuniões remotas (Teams/Zoom): Compartilhar tela, problemas de áudio, abrir e encerrar calls",
    "apoio": "apoio/modulo-09/aula-081-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-081-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-081.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 82,
@@ -1168,12 +1168,12 @@
    "fase": 2,
    "titulo": "Escrevendo e ditando e-mails profissionais em espanhol (abertura, corpo, cobrança educada e encerramento)",
    "apoio": "apoio/modulo-09/aula-082-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-082-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-082.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 83,
@@ -1181,12 +1181,12 @@
    "fase": 2,
    "titulo": "Comunicação ágil em chats corporativos (Slack/Teams): Mensagens diretas, claras e educadas",
    "apoio": "apoio/modulo-09/aula-083-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-083-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-083.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 84,
@@ -1194,12 +1194,12 @@
    "fase": 2,
    "titulo": "Vocabulário geral de escritório e TI: Computadora/ordenador, pantalla, teclado, contraseña, archivo, carpeta, red",
    "apoio": "apoio/modulo-09/aula-084-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-084-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-084.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 85,
@@ -1207,12 +1207,12 @@
    "fase": 2,
    "titulo": "Gerenciando prazos, atrasos e prioridades com diplomacia (\"Se nos complicó\", \"Lo priorizamos para hoy\")",
    "apoio": "apoio/modulo-09/aula-085-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-085-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-085.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 86,
@@ -1220,12 +1220,12 @@
    "fase": 2,
    "titulo": "Fazendo apresentações estruturadas: Introduzir slides, mudar de tópico e abrir para perguntas",
    "apoio": "apoio/modulo-09/aula-086-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-086-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-086.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 87,
@@ -1233,12 +1233,12 @@
    "fase": 2,
    "titulo": "Explicando problemas técnicos simples para pessoas não técnicas sem perder a paciência",
    "apoio": "apoio/modulo-09/aula-087-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-087-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-087.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 88,
@@ -1246,12 +1246,12 @@
    "fase": 2,
    "titulo": "Alinhamento de projetos: Definindo escopo, responsáveis (encargados), riscos e próximos passos",
    "apoio": "apoio/modulo-09/aula-088-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-088-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-088.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 89,
@@ -1259,12 +1259,12 @@
    "fase": 2,
    "titulo": "Negociando agendas, entregas e expectativas com equipes de outros países",
    "apoio": "apoio/modulo-09/aula-089-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-089-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-089.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 90,
@@ -1272,12 +1272,12 @@
    "fase": 2,
    "titulo": "Revisão Geral do Nível Intermediário: Simulação completa de uma reunião de alinhamento entre Brasil, Argentina e Espanha",
    "apoio": "apoio/modulo-09/aula-090-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-09/aula-090-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-09/aula-090.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   },
   {
    "n": 91,
@@ -1298,12 +1298,12 @@
    "fase": 3,
    "titulo": "Firewalls na fronteira TI/OT: Regras, políticas, ACLs e liberação de portas",
    "apoio": "apoio/modulo-10/aula-092-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-092-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-092.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 93,
@@ -1311,12 +1311,12 @@
    "fase": 3,
    "titulo": "Troubleshooting ao vivo: Latência, perda de pacotes, dumps de rede e janelas de manutenção",
    "apoio": "apoio/modulo-10/aula-093-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-093-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-093.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 94,
@@ -1324,12 +1324,12 @@
    "fase": 3,
    "titulo": "Modelo Purdue e Microsegmentação: Explicando os Níveis 0 a 5 e a DMZ Industrial com clareza",
    "apoio": "apoio/modulo-10/aula-094-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-094-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-094.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 95,
@@ -1337,12 +1337,12 @@
    "fase": 3,
    "titulo": "Descrevendo diagramas e topologias de rede verbalmente durante uma apresentação de tela",
    "apoio": "apoio/modulo-10/aula-095-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-095-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-095.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 96,
@@ -1350,12 +1350,12 @@
    "fase": 3,
    "titulo": "Vocabulário de chão de fábrica: Planta, linha de produção, CLPs (PLCs), SCADA/HMI e parada programada",
    "apoio": "apoio/modulo-10/aula-096-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-096-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-096.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 97,
@@ -1363,12 +1363,12 @@
    "fase": 3,
    "titulo": "Protocolos industriais (Modbus, OPC UA, PROFINET) e o dilema entre disponibilidade (uptime) e segurança",
    "apoio": "apoio/modulo-10/aula-097-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-097-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-097.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 98,
@@ -1376,12 +1376,12 @@
    "fase": 3,
    "titulo": "Hardening de ativos legados e gestão de mudanças em estações de engenharia",
    "apoio": "apoio/modulo-10/aula-098-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-098-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-098.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 99,
@@ -1389,12 +1389,12 @@
    "fase": 3,
    "titulo": "Alta disponibilidade, redundância e conectividade de plantas remotas",
    "apoio": "apoio/modulo-10/aula-099-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-099-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-099.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 100,
@@ -1402,12 +1402,12 @@
    "fase": 3,
    "titulo": "Revisão prática do Módulo 10: Chamado de suporte urgente por queda de comunicação na linha de produção",
    "apoio": "apoio/modulo-10/aula-100-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-10/aula-100-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-10/aula-100.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 101,
@@ -1415,12 +1415,12 @@
    "fase": 3,
    "titulo": "Normativa ISA/IEC 62443 em espanhol: Zonas, Conduítes e Níveis de Segurança (Security Levels)",
    "apoio": "apoio/modulo-11/aula-101-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-101-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-101.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 102,
@@ -1428,12 +1428,12 @@
    "fase": 3,
    "titulo": "Defesa em profundidade, inventário de ativos OT e monitoramento passivo de tráfego",
    "apoio": "apoio/modulo-11/aula-102-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-102-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-102.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 103,
@@ -1441,12 +1441,12 @@
    "fase": 3,
    "titulo": "Acesso Remoto Seguro (SRA) e PAM: Controlando fornecedores externos sem travar a operação",
    "apoio": "apoio/modulo-11/aula-103-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-103-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-103.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 104,
@@ -1454,12 +1454,12 @@
    "fase": 3,
    "titulo": "Arquitetura Zero Trust aplicada a ambientes industriais",
    "apoio": "apoio/modulo-11/aula-104-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-104-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-104.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 105,
@@ -1467,12 +1467,12 @@
    "fase": 3,
    "titulo": "Identidade e Acesso (IAM/SSO/MFA): Explicando SAML/OIDC e eliminando senhas compartilhadas na fábrica",
    "apoio": "apoio/modulo-11/aula-105-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-105-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-105.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 106,
@@ -1480,12 +1480,12 @@
    "fase": 3,
    "titulo": "Auditorias e assessments: Fazendo perguntas técnicas difíceis com diplomacia e postura consultiva",
    "apoio": "apoio/modulo-11/aula-106-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-106-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-106.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 107,
@@ -1493,12 +1493,12 @@
    "fase": 3,
    "titulo": "War Room (Sala de Crise): Reportando incidentes, coordenando contenção e isolando a rede OT sob pressão",
    "apoio": "apoio/modulo-11/aula-107-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-107-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-107.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 108,
@@ -1506,12 +1506,12 @@
    "fase": 3,
    "titulo": "Comunicando o impacto de um incidente cibernético para a diretoria não técnica",
    "apoio": "apoio/modulo-11/aula-108-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-108-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-108.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 109,
@@ -1519,12 +1519,12 @@
    "fase": 3,
    "titulo": "Planos de Resposta a Incidentes, Backup/DRP e reuniões de Post-Mortem (Lições Aprendidas)",
    "apoio": "apoio/modulo-11/aula-109-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-109-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-109.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 110,
@@ -1532,12 +1532,12 @@
    "fase": 3,
    "titulo": "Revisão prática do Módulo 11: Simulação de crise de segurança com equipes da Argentina e da Espanha",
    "apoio": "apoio/modulo-11/aula-110-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-11/aula-110-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-11/aula-110.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 18
   },
   {
    "n": 111,
@@ -1545,12 +1545,12 @@
    "fase": 3,
    "titulo": "IA na Indústria 4.0: Manutenção preditiva, automação inteligente e riscos em ambientes OT",
    "apoio": "apoio/modulo-12/aula-111-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-111-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-111.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 112,
@@ -1558,12 +1558,12 @@
    "fase": 3,
    "titulo": "Governança de IA, Shadow AI e uso seguro de assistentes de IA para análises e documentação técnica",
    "apoio": "apoio/modulo-12/aula-112-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-112-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-112.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 113,
@@ -1571,12 +1571,12 @@
    "fase": 3,
    "titulo": "Traduzindo risco técnico em impacto de negócio (custo de parada, segurança e reputação)",
    "apoio": "apoio/modulo-12/aula-113-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-113-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-113.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 114,
@@ -1584,12 +1584,12 @@
    "fase": 3,
    "titulo": "Defendendo orçamentos (presupuestos) e projetos de cibersegurança para diretores financeiros",
    "apoio": "apoio/modulo-12/aula-114-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-114-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-114.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 115,
@@ -1597,12 +1597,12 @@
    "fase": 3,
    "titulo": "Diferenças culturais na negociação: Estilo direto da Espanha vs. estilo relacional da Argentina",
    "apoio": "apoio/modulo-12/aula-115-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-115-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-115.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 116,
@@ -1610,12 +1610,12 @@
    "fase": 3,
    "titulo": "Lidando com objeções difíceis em reuniões (\"Eso nunca pasó acá\", \"Es muy caro\", \"No tenemos tiempo\")",
    "apoio": "apoio/modulo-12/aula-116-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-116-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-116.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 117,
@@ -1623,12 +1623,12 @@
    "fase": 3,
    "titulo": "Dando e recebendo feedback técnico construtivo e conduzindo entrevistas/mentorias em espanhol",
    "apoio": "apoio/modulo-12/aula-117-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-117-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-117.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 17
   },
   {
    "n": 118,
@@ -1636,12 +1636,12 @@
    "fase": 3,
    "titulo": "Apresentando KPIs, métricas de maturidade e roadmaps anuais de segurança",
    "apoio": "apoio/modulo-12/aula-118-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-118-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-118.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 119,
@@ -1649,12 +1649,12 @@
    "fase": 3,
    "titulo": "Revisão geral de expressões de ouro (Argentina & Espanha) para soar natural, fluente e confiante",
    "apoio": "apoio/modulo-12/aula-119-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-119-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-119.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 16
   },
   {
    "n": 120,
@@ -1662,12 +1662,12 @@
    "fase": 3,
    "titulo": "Encerramento do curso: Simulação executiva final — Apresentando um plano estratégico completo de Segurança OT e Governança de IA para a América Latina e Europa",
    "apoio": "apoio/modulo-12/aula-120-apoio.md",
-   "temApoio": false,
+   "temApoio": true,
    "roteiro": "roteiros/modulo-12/aula-120-roteiro.md",
-   "temRoteiro": false,
+   "temRoteiro": true,
    "audio": "modulo-12/aula-120.mp3",
    "temAudio": false,
-   "minutos": null
+   "minutos": 19
   }
  ]
 }

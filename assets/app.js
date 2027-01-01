@@ -183,6 +183,7 @@
   /* ---------- estado ---------- */
   let dados = null;
   let base = 'audios/';
+  let emPastas = true;       // false: a hospedagem guarda os mp3 todos juntos, sem a pasta do módulo
   const porNumero = new Map();
   const concluidas = new Set(guarda.ler('concluidas', []));
   let atual = null;          // aula aberta na tela
@@ -463,6 +464,11 @@
   let ultimoSalvo = 0;
   let jaMarcou = false;
   let avisoPlayer = '';
+  let quedas = 0;          // falhas seguidas ao carregar o áudio desta aula
+  let falhou = false;      // desistiu de carregar sozinho; o botão de tocar tenta de novo
+  let quisTocar = 0;       // hora do último pedido de tocar ou do último instante tocando
+
+  const endereco = (a) => base + (emPastas ? a.audio : a.audio.split('/').pop());
 
   const relogio = (s) => {
     if (!Number.isFinite(s)) return '--:--';
@@ -486,10 +492,13 @@
     temSom = Boolean(a.temAudio);
     jaMarcou = false;
     avisoPlayer = '';
+    quedas = 0;
+    falhou = false;
+    quisTocar = 0;
     retomar = posicao(a.n);
     audio.pause();
     if (temSom) {
-      audio.src = base + a.audio;
+      audio.src = endereco(a);
       audio.defaultPlaybackRate = velocidade;
       audio.playbackRate = velocidade;
     } else if (audio.hasAttribute('src')) {
@@ -534,12 +543,35 @@
     $('tempo-total').textContent = relogio(dur);
   }
 
+  /* Pede o arquivo de novo e volta ao ponto onde estava. Serve para queda de rede
+     e para hospedagem que entrega um endereço temporário, que vence depois de um tempo. */
+  function recarregar(voltarATocar) {
+    const t = audio.currentTime || retomar;
+    if (t > 0) {
+      retomar = t;
+      guarda.gravar('pos:' + noPlayer.n, Math.floor(t));
+    }
+    avisoPlayer = 'Reconectando…';
+    audio.src = endereco(noPlayer);
+    audio.defaultPlaybackRate = velocidade;
+    audio.playbackRate = velocidade;
+    if (voltarATocar) tocar();
+    atualizarPlayer();
+  }
+
   function tocar() {
     if (!temSom) return;
+    quisTocar = Date.now();
+    if (falhou) {
+      falhou = false;
+      quedas = 0;
+      recarregar(true);
+      return;
+    }
     const p = audio.play();
     if (p) p.catch(() => atualizarPlayer());  // bloqueio de autoplay ou arquivo ausente
   }
-  const alternar = () => (audio.paused ? tocar() : audio.pause());
+  const alternar = () => (audio.paused || falhou ? tocar() : audio.pause());
 
   function irPara(t) {
     if (!temSom || !audio.readyState) return;
@@ -629,17 +661,24 @@
       estadoSistema();
     });
     audio.addEventListener('durationchange', atualizarTempo);
-    audio.addEventListener('play', () => { avisoPlayer = ''; atualizarPlayer(); estadoSistema(); });
+    audio.addEventListener('play', () => { if (!quedas) avisoPlayer = ''; atualizarPlayer(); estadoSistema(); });
     audio.addEventListener('pause', () => { salvarPosicao(); atualizarPlayer(); estadoSistema(); });
     audio.addEventListener('seeked', () => { salvarPosicao(); estadoSistema(); });
     audio.addEventListener('ratechange', estadoSistema);
     audio.addEventListener('waiting', () => { if (audio.paused) return; avisoPlayer = 'Carregando…'; atualizarPlayer(); });
     for (const ev of ['playing', 'canplay', 'seeked', 'pause']) {
-      audio.addEventListener(ev, () => { if (avisoPlayer === 'Carregando…') { avisoPlayer = ''; atualizarPlayer(); } });
+      audio.addEventListener(ev, () => {
+        if (avisoPlayer === 'Carregando…' || (avisoPlayer === 'Reconectando…' && ev !== 'pause')) {
+          avisoPlayer = '';
+          atualizarPlayer();
+        }
+      });
     }
     audio.addEventListener('timeupdate', () => {
       atualizarTempo();
       if (!noPlayer || audio.paused) return;
+      quisTocar = Date.now();
+      if (quedas && audio.currentTime > retomar + 5) quedas = 0;   // voltou a tocar de verdade
       if (Date.now() - ultimoSalvo > 4000) salvarPosicao();
       if (!jaMarcou && audio.duration && audio.currentTime >= audio.duration * 0.95) {
         jaMarcou = true;
@@ -659,8 +698,16 @@
       }
     });
     audio.addEventListener('error', () => {
-      if (!audio.hasAttribute('src')) return;
-      temSom = false;
+      if (!audio.hasAttribute('src') || !noPlayer) return;
+      const voltarATocar = Date.now() - quisTocar < 20000;
+      if (quedas < 2) {
+        quedas += 1;
+        recarregar(voltarATocar);
+        return;
+      }
+      falhou = true;
+      audio.pause();   // o Firefox não pausa sozinho depois do erro
+      avisoPlayer = 'Não deu para carregar o áudio. Toque em tocar para tentar de novo.';
       atualizarPlayer();
     });
 
@@ -743,6 +790,7 @@
       const [lista, config] = await Promise.all([json('aulas.json'), json('config.json').catch(() => ({}))]);
       dados = lista;
       if (typeof config.audioBase === 'string') base = config.audioBase;
+      if (config.audioPastas === false) emPastas = false;
     } catch {
       const b = el('button', { type: 'button', class: 'botao' }, 'Tentar de novo');
       b.addEventListener('click', iniciar);

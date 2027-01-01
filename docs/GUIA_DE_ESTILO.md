@@ -46,6 +46,20 @@ Regras das vozes:
 4. As pessoas e situações são fictícias. Não usar nomes de empresas reais nem
    dados de pessoas reais.
 
+O cenário é sempre o mesmo, para o curso ter continuidade:
+
+- A empresa não tem nome: é *la empresa*. A Lucía trabalha em *la oficina de
+  Buenos Aires*. O Martín chegou à empresa na Aula 001 e passa boa parte do
+  tempo em *la planta* (a fábrica).
+- O Diego trabalha em *la oficina de Madrid*, do mesmo grupo. Ele participa por
+  chamada ou em visitas.
+- O aluno é *el colega de Brasil*. Ele não tem voz: quando a cena pede uma fala
+  dele, entra uma pausa para o aluno responder, e depois uma voz dá uma
+  resposta possível.
+- Ferramentas citadas na grade (Teams, Zoom, Slack, WhatsApp), protocolos e
+  normas (Modbus, OPC UA, ISA/IEC 62443) podem ser ditos pelo nome. Fabricantes,
+  clientes e fornecedores, não: é *el proveedor*, *el cliente*, *el fabricante*.
+
 ## 3. Formato do roteiro
 
 O roteiro tem só quatro tipos de linha. Qualquer outra coisa é erro.
@@ -86,6 +100,20 @@ O roteiro tem só quatro tipos de linha. Qualquer outra coisa é erro.
 - Para soletrar, escrever o nome das letras (*be larga*, *hache*).
 - Espanhol com a ortografia completa: acentos, `ñ`, `¿` e `¡`.
 - Palavras citadas dentro de uma fala ficam entre aspas duplas.
+
+O gerador de voz trabalha fala por fala, com um idioma fixo para cada voz e sem
+ver as falas vizinhas. Por isso:
+
+- **Cada fala em um idioma só.** As vozes em espanhol não citam palavras em
+  português. Se a comparação com o português for necessária, quem a faz é o
+  narrador. O narrador só diz em espanhol nomes de termos e nomes próprios.
+- **Cada fala se entende sozinha.** Nada de frase partida em duas falas.
+  Palavras soltas vão em lista, com ponto entre elas (*Café. Hotel. Pero.*).
+- **Sem símbolos.** Escrever *por ciento*, *arroba*, *barra*, *guion*, *punto
+  com*. A pontuação é a simples: ponto, vírgula, dois-pontos, interrogação e
+  exclamação.
+- **Termo em inglês usado em espanhol** (*firewall*, *switch*, *uptime*) entra
+  no léxico de `docs/AUDIO.md`, com a forma falada.
 
 ### O que vai em cada bloco
 

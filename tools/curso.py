@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Ferramentas do curso de espanhol em áudio (somente biblioteca padrão).
 
-    python tools/curso.py indice
-    python tools/curso.py validar [N ...]
+    python tools/curso.py validar [N ...]   confere os roteiros e os apoios
+    python tools/curso.py indice            gera o aulas.json, que o site lê
+    python tools/curso.py envio             junta os MP3 prontos em audios/_envio/
+    python tools/curso.py online            confere os áudios já publicados
 
 --raiz <pasta> usa outra raiz de projeto (usado nos testes). Sem ele, a raiz é
 a pasta pai da pasta onde está este script.
@@ -10,8 +12,12 @@ a pasta pai da pasta onde está este script.
 import argparse
 import json
 import re
+import shutil
 import sys
 import unicodedata
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -394,6 +400,110 @@ def cmd_validar(raiz, numeros):
     return 1 if total_erros else 0
 
 
+# ---------------------------------------------------------------- hospedagem dos áudios
+
+def ler_config(raiz):
+    try:
+        return json.loads((raiz / "config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def audio_remoto(config):
+    """Os áudios ficam em outro endereço, e não na pasta audios/ do próprio site?"""
+    return str(config.get("audioBase", "")).startswith(("http://", "https://"))
+
+
+def endereco_audio(config, n):
+    """O mesmo endereço que o site monta em assets/app.js."""
+    nome = f"aula-{n:03d}.mp3"
+    if config.get("audioPastas") is not False:
+        nome = f"modulo-{modulo_de(n):02d}/{nome}"
+    return str(config.get("audioBase", "audios/")) + nome
+
+
+def tamanho_online(endereco, prazo=30):
+    """Pede só o primeiro byte do arquivo. Devolve o tamanho total, ou None se ele não está lá."""
+    pedido = urllib.request.Request(endereco, headers={"Range": "bytes=0-0", "User-Agent": "curso-audio/1.0"})
+    try:
+        with urllib.request.urlopen(pedido, timeout=prazo) as r:
+            m = re.search(r"/(\d+)$", r.headers.get("Content-Range", ""))
+            return int(m.group(1)) if m else (int(r.headers.get("Content-Length") or 0) or None)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403, 404, 410):
+            return None
+        raise
+
+
+def consultar_online(config, numeros):
+    """Tamanho de cada áudio na hospedagem (None para os que não estão lá)."""
+    numeros = list(numeros)
+    with ThreadPoolExecutor(max_workers=6) as grupo:
+        tamanhos = list(grupo.map(lambda n: tamanho_online(endereco_audio(config, n)), numeros))
+    return dict(zip(numeros, tamanhos))
+
+
+def cmd_envio(raiz):
+    """Copia os MP3 prontos para uma pasta só, com o nome que a hospedagem espera."""
+    destino = raiz / "audios" / "_envio"
+    destino.mkdir(parents=True, exist_ok=True)
+    copiados = iguais = 0
+    total = 0
+    for n in range(1, TOTAL_AULAS + 1):
+        origem = caminho_audio(raiz, n)
+        if not origem.is_file():
+            continue
+        copia = destino / origem.name
+        total += origem.stat().st_size
+        if copia.exists() and copia.stat().st_size == origem.stat().st_size \
+                and copia.stat().st_mtime >= origem.stat().st_mtime:
+            iguais += 1
+            continue
+        shutil.copy2(origem, copia)
+        copiados += 1
+    sobras = sorted(p.name for p in destino.glob("*.mp3")
+                    if not caminho_audio(raiz, int(p.stem[-3:])).is_file()) if destino.exists() else []
+    print(f"Pasta de envio: {destino}")
+    print(f"  {copiados + iguais} aula(s), {total / 1e9:.2f} GB ({copiados} copiada(s) agora, {iguais} já estavam lá)")
+    if sobras:
+        print(f"  atenção: há arquivo(s) na pasta de envio sem MP3 de origem: {', '.join(sobras)}")
+    print("Suba os arquivos desta pasta para a hospedagem (docs/AUDIO.md, seção 7).")
+    return 0
+
+
+def cmd_online(raiz):
+    """Compara os MP3 deste computador com os que estão na hospedagem."""
+    config = ler_config(raiz)
+    if not audio_remoto(config):
+        print("O config.json aponta para a pasta audios/ do próprio site. "
+              "Não há hospedagem de fora para conferir (docs/AUDIO.md, seção 7).")
+        return 0
+    print(f"Hospedagem: {config['audioBase']}")
+    try:
+        remotos = consultar_online(config, range(1, TOTAL_AULAS + 1))
+    except (urllib.error.URLError, OSError) as e:
+        print(f"Não consegui falar com a hospedagem: {e}")
+        return 1
+    certos = falta_subir = diferentes = so_online = 0
+    for n in range(1, TOTAL_AULAS + 1):
+        local = caminho_audio(raiz, n)
+        aqui = local.stat().st_size if local.is_file() else None
+        la = remotos[n]
+        if aqui and la == aqui:
+            certos += 1
+        elif aqui and la is None:
+            falta_subir += 1
+            print(f"  aula {n:03d}: falta subir")
+        elif aqui and la:
+            diferentes += 1
+            print(f"  aula {n:03d}: o arquivo online tem {la} bytes e o daqui tem {aqui}. Suba de novo.")
+        elif la:
+            so_online += 1
+    print(f"{certos} aula(s) online e iguais às daqui, {falta_subir} por subir, {diferentes} diferente(s), "
+          f"{so_online} só online (sem MP3 neste computador).")
+    return 0 if not (falta_subir or diferentes) else 2
+
+
 def limpar_titulo(texto):
     t = texto.replace("**", "").replace("*", "").replace("`", "").strip()
     if t.endswith("."):
@@ -401,7 +511,7 @@ def limpar_titulo(texto):
     return t
 
 
-def cmd_indice(raiz):
+def cmd_indice(raiz, sem_rede=False):
     try:
         linhas = ler_linhas(raiz / "PLANO_CURSO.md")
     except OSError as e:
@@ -446,6 +556,24 @@ def cmd_indice(raiz):
             print(f"ERRO: {p}")
         return 1
 
+    # De onde vem a informação "esta aula tem áudio": da pasta audios/, quando o site usa essa
+    # pasta, ou da própria hospedagem, quando os áudios ficam em outro endereço.
+    config = ler_config(raiz)
+    remotos, anteriores, origem_audio = None, {}, "a pasta audios/"
+    if audio_remoto(config):
+        try:
+            velho = json.loads((raiz / "aulas.json").read_text(encoding="utf-8"))
+            anteriores = {a["n"]: bool(a.get("temAudio")) for a in velho.get("aulas", [])}
+        except (OSError, ValueError, KeyError):
+            pass
+        origem_audio = "o aulas.json anterior (a hospedagem não foi consultada)"
+        if not sem_rede:
+            try:
+                remotos = consultar_online(config, range(1, TOTAL_AULAS + 1))
+                origem_audio = f"a hospedagem {config['audioBase']}"
+            except (urllib.error.URLError, OSError) as e:
+                print(f"AVISO: não consegui falar com a hospedagem ({e}). Mantive o que o aulas.json já dizia.")
+
     aulas = []
     for i, n, titulo in sorted(lidas, key=lambda x: x[1]):
         mod = next((m for m in modulos if m["de"] <= n <= m["ate"]), None)
@@ -467,7 +595,9 @@ def cmd_indice(raiz):
             "roteiro": cr.relative_to(raiz).as_posix(),
             "temRoteiro": cr.is_file(),
             "audio": f"modulo-{modulo_de(n):02d}/aula-{n:03d}.mp3",
-            "temAudio": cau.is_file(),
+            # Na hospedagem, só conta o arquivo inteiro: uma aula tem mais de 10 MB.
+            "temAudio": ((remotos[n] or 0) > 1_000_000 if remotos is not None else anteriores.get(n, False))
+                        if audio_remoto(config) else cau.is_file(),
             "minutos": minutos,
         })
     if problemas:
@@ -492,6 +622,7 @@ def cmd_indice(raiz):
     print(f"OK: {len(fases)} fases, {len(modulos)} módulos, {len(aulas)} aulas. "
           f"Com apoio: {com_apoio}, com roteiro: {com_roteiro}, com áudio: {com_audio}. "
           f"Gravado em aulas.json")
+    print(f"Fonte da coluna de áudio: {origem_audio}.")
     return 0
 
 
@@ -500,6 +631,12 @@ def main():
     sub = ap.add_subparsers(dest="comando", required=True)
     p1 = sub.add_parser("indice", help="gera aulas.json a partir do PLANO_CURSO.md")
     p1.add_argument("--raiz", help="pasta raiz do projeto (padrão: pasta pai de tools/)")
+    p1.add_argument("--sem-rede", action="store_true",
+                    help="não consulta a hospedagem dos áudios: mantém o que o aulas.json já diz")
+    for nome, ajuda in (("envio", "junta os MP3 prontos em audios/_envio/, para subir"),
+                        ("online", "compara os MP3 daqui com os da hospedagem")):
+        px = sub.add_parser(nome, help=ajuda)
+        px.add_argument("--raiz", help="pasta raiz do projeto (padrão: pasta pai de tools/)")
     p2 = sub.add_parser("validar", help="valida roteiros e apoios")
     p2.add_argument("numeros", nargs="*", help="números das aulas (padrão: todas que têm arquivo)")
     p2.add_argument("--raiz", help="pasta raiz do projeto (padrão: pasta pai de tools/)")
@@ -507,7 +644,11 @@ def main():
 
     raiz = Path(args.raiz).resolve() if args.raiz else RAIZ_PADRAO
     if args.comando == "indice":
-        return cmd_indice(raiz)
+        return cmd_indice(raiz, args.sem_rede)
+    if args.comando == "envio":
+        return cmd_envio(raiz)
+    if args.comando == "online":
+        return cmd_online(raiz)
     return cmd_validar(raiz, args.numeros)
 
 

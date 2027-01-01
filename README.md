@@ -5,7 +5,7 @@ profissional. O foco é o **espanhol da Argentina** (80%), com contrastes com a
 Espanha (20%), aplicado ao trabalho em tecnologia, automação industrial, redes
 e cibersegurança.
 
-Cada aula tem um áudio de 15 a 25 minutos, feito para ouvir no ônibus, e uma
+Cada aula tem um áudio de 16 a 20 minutos, feito para ouvir no ônibus, e uma
 página de teoria para rever em 2 minutos.
 
 **▶️ Site do curso:** <https://marceloasl99.github.io/espanhol-aulas-para-it/>
@@ -15,13 +15,19 @@ página de teoria para rever em 2 minutos.
 | Parte | Situação |
 | :--- | :--- |
 | Grade das 120 aulas | Pronta ([`PLANO_CURSO.md`](PLANO_CURSO.md)) |
+| Roteiro e teoria das 120 aulas | Prontos e conferidos pelo validador |
 | Site com player e teoria | Pronto |
-| Aulas-piloto (001, 051 e 091) | Prontas: roteiro e teoria |
-| Outras 117 aulas | A escrever, depois da aprovação das aulas-piloto |
-| Áudios | A gerar. A forma de gravação ainda será escolhida ([`docs/AUDIO.md`](docs/AUDIO.md)) |
+| Gerador de áudio | Pronto ([`tools/audio.py`](tools/audio.py)), preparado para o Qwen3-TTS |
+| Áudios | A gerar, em um computador com placa NVIDIA ([`docs/AUDIO.md`](docs/AUDIO.md)) |
+| Revisão por falante nativo | A fazer. As dúvidas em aberto estão em [`docs/REVISAO.md`](docs/REVISAO.md) |
 
 Enquanto o áudio de uma aula não existe, o site mostra "Áudio em breve" e a
 aula pode ser estudada pelo roteiro e pela teoria.
+
+As 3 aulas-piloto (001, 051 e 091) foram escritas à mão. As outras 117 foram
+escritas por um modelo de linguagem, a partir do guia de estilo e da grade, e
+cada uma passou por uma revisão independente de espanhol e de didática. Ainda
+assim, nenhum falante nativo leu o curso: correções são bem-vindas.
 
 ## Como o curso funciona
 
@@ -39,8 +45,8 @@ rápido. O áudio usa sempre as mesmas 4 vozes: um narrador brasileiro, dois
 argentinos (Lucía e Martín) e um espanhol (Diego).
 
 Os níveis (A1 a C1) indicam o nível do conteúdo de cada fase. As 120 aulas
-somam cerca de 40 horas: são uma base guiada, e chegar de fato a esses níveis
-pede prática fora do curso.
+somam cerca de 35 horas de áudio: são uma base guiada, e chegar de fato a
+esses níveis pede prática fora do curso.
 
 ## Como usar o site
 
@@ -61,16 +67,20 @@ config.json           Endereço onde ficam os áudios
 PLANO_CURSO.md        Grade das 120 aulas
 roteiros/             Roteiro de cada aula: tudo o que é falado no áudio
 apoio/                Teoria de cada aula, no máximo 1 página A4
-docs/                 Guia de estilo, guia de áudio, decisões e registro de conteúdo
-tools/curso.py        Conferência das aulas e geração da lista do site
+docs/                 Guia de estilo, guia de áudio, decisões, registro e revisão
+tools/curso.py        Conferência das aulas, lista do site e publicação dos áudios
+tools/audio.py        Geração do áudio das aulas a partir dos roteiros
+tools/requirements-audio.txt   Pacotes que o gerador de áudio pede
+vozes/qwen/           Gravação de referência de cada uma das 4 vozes
 ```
 
 | Documento | Para que serve |
 | :--- | :--- |
 | [`docs/GUIA_DE_ESTILO.md`](docs/GUIA_DE_ESTILO.md) | As regras para escrever uma aula: formato, vozes, tamanho e idiomas |
-| [`docs/AUDIO.md`](docs/AUDIO.md) | Formato dos áudios, hospedagem e como eles serão gerados |
+| [`docs/AUDIO.md`](docs/AUDIO.md) | Passo a passo para gerar os áudios com o Qwen3-TTS, conferir e publicar |
 | [`docs/DECISOES.md`](docs/DECISOES.md) | O que foi decidido no projeto e por quê |
 | [`docs/REGISTRO_DE_CONTEUDO.md`](docs/REGISTRO_DE_CONTEUDO.md) | O que cada aula já ensinou, para manter a progressão |
+| [`docs/REVISAO.md`](docs/REVISAO.md) | Como as aulas foram revisadas e as dúvidas que ficaram para um falante nativo |
 | [`plano-do-curso-de-espanhol-para-it-ot.md`](plano-do-curso-de-espanhol-para-it-ot.md) | O plano original, guardado como referência |
 
 ## Como rodar no computador
@@ -99,6 +109,25 @@ python tools/curso.py indice        # atualiza o aulas.json
 
 Correções de espanhol são muito bem-vindas, principalmente de falantes nativos
 da Argentina e da Espanha. Abra uma *issue* ou um *pull request*.
+
+## Como gerar e publicar os áudios
+
+O roteiro é a fonte do áudio. A voz é gerada no próprio computador, com o
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), que é aberto e gratuito e
+pede uma placa de vídeo NVIDIA. O resumo do caminho:
+
+```bash
+python tools/audio.py ambiente       # confere se o computador está pronto
+python tools/audio.py vozes-qwen --opcoes 3   # só se quiser trocar as 4 vozes
+python tools/audio.py gerar 1        # gera a Aula 001, para ouvir e aprovar
+python tools/audio.py conferir 1     # um modelo ouve cada fala e compara com o roteiro
+python tools/audio.py gerar todas    # gera o curso; se parar, o mesmo comando continua
+python tools/curso.py envio          # junta os MP3 em uma pasta, para subir
+python tools/curso.py indice         # atualiza a lista do site
+```
+
+A instalação, os cuidados, a hospedagem dos arquivos e o que ainda não foi
+testado estão no [`docs/AUDIO.md`](docs/AUDIO.md).
 
 ## Como publicar no GitHub Pages
 

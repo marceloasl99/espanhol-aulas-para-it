@@ -4,7 +4,7 @@ Este arquivo guarda o que foi decidido, o que mudou em relação ao plano origin
 (`plano-do-curso-de-espanhol-para-it-ot.md`) e por quê. Cada item tem um estado:
 **aprovada**, **aguardando aprovação** ou **para depois**.
 
-Última atualização: 31/12/2026.
+Última atualização: 01/01/2027.
 
 ---
 
@@ -45,6 +45,77 @@ As três aulas-piloto foram revisadas por um segundo modelo, sem acesso às
 minhas conclusões. Ele não achou erro de conjugação, mas fez 16 apontamentos,
 todos corrigidos. Os mais importantes viraram regra no guia de estilo. A mesma
 revisão vale para as 117 aulas restantes.
+
+### D9. As 4 vozes do Gemini TTS estão aprovadas
+Aprovada em 01/01/2027, depois de ouvir uma amostra de 1 minuto e meio. O
+pedido era voz de boa qualidade e sem custo. A API do Claude não serve para
+isso: todos os modelos atuais recebem texto e imagem e devolvem só texto. O
+Gemini TTS, do Google, tem cota gratuita e vozes com sotaque por país.
+
+| Personagem | Voz |
+| :--- | :--- |
+| Narrador | `pt-br-tutor-7` |
+| Lucía | `es-419-tutor-10` |
+| Martín | `es-419-techagent-10` |
+| Diego | `es-es-training-11` |
+
+O script `tools/audio.py` transforma o roteiro em MP3. Os detalhes do teste e
+os cuidados com a chave estão em `docs/AUDIO.md`, anexo A.
+
+### D10. Se o Google limitar demais, o curso é gerado no próprio computador
+Combinada em 01/01/2027: primeiro ficam prontos os roteiros e a documentação, e
+os áudios são gerados depois com o Qwen3-TTS, em um computador com placa
+RTX 4060, se a API do Google falhar ou limitar demais. No mesmo dia o limite
+apareceu: a cota gratuita do Gemini TTS é de 10 pedidos por dia, e uma aula
+pede de 34 a 52. Por isso o Qwen3-TTS passa a ser o caminho para as 120 aulas.
+O `tools/audio.py` aceita os dois motores, e o passo a passo está em
+`docs/AUDIO.md`.
+
+### D11. As 117 aulas restantes foram escritas e revisadas por modelos
+Feita em 01/01/2027, como previa a decisão D7. Um modelo menor escreveu cada
+metade de módulo, a partir do guia de estilo, da grade, das aulas-piloto e do
+registro do que as aulas anteriores já ensinaram. Outro modelo revisou cada
+metade, sem ver as instruções de quem escreveu, corrigiu as aulas e deixou um
+relatório. As 120 aulas passam no validador sem erro e sem aviso.
+
+O limite dessa forma de trabalhar: nenhum falante nativo leu o curso. As
+dúvidas que os próprios revisores deixaram em aberto estão em
+`docs/REVISAO.md`, e os relatórios completos, em `docs/revisao/`.
+
+### D12. O Qwen3-TTS é o motor padrão do gerador de áudio
+Pedida em 01/01/2027: a geração com o Gemini foi pausada e o projeto inteiro
+fica preparado para o Qwen3-TTS. O `tools/audio.py` passou a usar esse motor
+sem precisar de opção, gera várias aulas de uma vez, continua de onde parou e
+confere o próprio computador (`ambiente`). O motor do Gemini continua no
+script, com a opção `--motor gemini`.
+
+### D13. Toda fala gerada é ouvida por um modelo de transcrição
+O dono do projeto está aprendendo espanhol e não tem como conferir de ouvido
+quase 16 mil falas. Por isso o comando `conferir` passa cada fala por um
+modelo de transcrição (Whisper), no próprio computador, e aponta as que não
+batem com o roteiro. As apontadas podem ser geradas de novo. Isso pega fala
+cortada, palavra trocada e idioma errado. Não avalia sotaque nem naturalidade:
+essa parte continua sendo do ouvido.
+
+### D14. Siglas e termos em inglês têm uma tabela de pronúncia
+O roteiro escreve `PLC` e `firewall`. Na geração, as vozes em espanhol recebem
+a forma falada (`pe ele ce`, `fáiruol`), tirada da tabela da seção 5 de
+`docs/AUDIO.md`. A tabela tem uma coluna a mais para o Diego, quando a Espanha
+fala diferente (`wifi`, `VPN`). As formas são um ponto de partida e ainda não
+foram ouvidas com o Qwen3-TTS.
+
+### D15. O player se recupera quando o endereço do áudio vence
+Algumas hospedagens entregam o arquivo por um endereço temporário. Nos testes,
+o Edge e o Firefox paravam de tocar quando esse endereço vencia no meio da
+aula. O site agora pede o endereço de novo e continua do mesmo ponto. O
+`config.json` ganhou o campo `audioPastas`, para hospedagens que não aceitam
+pastas.
+
+### D16. Os áudios ficam no Internet Archive
+Proposta em 01/01/2027, a confirmar com o primeiro envio. Dos três serviços
+gratuitos testados, é o único que entrega o arquivo já como áudio, com
+endereço fixo e sem prazo. O GitHub Releases fica como segunda opção. Os
+testes e o passo a passo estão em `docs/AUDIO.md`, seção 7.
 
 ---
 
@@ -144,10 +215,16 @@ README, com honestidade, que o curso é uma base guiada e pede prática fora del
 
 ## Para depois
 
-- **Como gerar os áudios:** a escolher (sem edge-tts). Os roteiros já saem
-  prontos para qualquer opção, por causa do Ajuste 4.
-- **Onde hospedar os áudios:** a escolher. Opções a avaliar: GitHub Releases,
-  Cloudflare R2 e Internet Archive.
+- **Primeira geração em placa NVIDIA:** o Qwen3-TTS de verdade só rodou no
+  processador, em um teste curto (`docs/AUDIO.md`, seção 9). Falta medir a
+  velocidade e a memória na RTX 4060.
+- **Vozes de referência:** a escolher pelo ouvido. O sotaque argentino da voz
+  desenhada por descrição é o ponto mais incerto (`docs/AUDIO.md`, seção 3).
+- **Tabela de pronúncia:** ouvir e ajustar na primeira aula técnica gerada.
+- **Teste no iPhone:** o player foi testado no Edge e no Firefox. Falta o
+  Safari.
+- **Revisão por falante nativo:** ver `docs/REVISAO.md`.
+- **Licença:** a definir.
 
 ---
 
@@ -159,4 +236,17 @@ README, com honestidade, que o curso é uma base guiada e pede prática fora del
 - B e V com o mesmo som e os nomes das letras: Real Academia Española,
   *Diccionario panhispánico de dudas*, verbetes [b](https://www.rae.es/dpd/b) e
   [v](https://www.rae.es/dpd/v).
+- Modelos do Claude recebem texto e imagem e devolvem texto:
+  [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview).
+- Vozes, sotaques e formato do Gemini TTS:
+  [Speech generation](https://aistudio.google.com/docs/speech-generation).
+- Uso do conteúdo gerado e restrições do Gemini:
+  [Gemini API Additional Terms of Service](https://aistudio.google.com/docs/terms).
+- Modelos, funções e licença do Qwen3-TTS:
+  [QwenLM/Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS).
 - Limite de 1 GB por site: [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+- Limites dos arquivos de uma versão no GitHub:
+  [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+- Envio de arquivos ao Internet Archive:
+  [Uploading, a basic guide](https://help.archive.org/help/uploading-a-basic-guide/)
+  e a ajuda do próprio programa `ia`, versão 5.13.0.
