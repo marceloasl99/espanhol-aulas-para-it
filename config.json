@@ -1,1 +1,8 @@
-{ "audioBase": "audios/" }
+{
+  "audioBase": "https://github.com/marceloasl99/espanhol-aulas-para-it/releases/download/audios-v1/",
+  "audioBases": [
+    "https://github.com/marceloasl99/espanhol-aulas-para-it/releases/download/audios-v1/",
+    "https://archive.org/download/espanhol-audio-it-ot/"
+  ],
+  "audioPastas": false
+}

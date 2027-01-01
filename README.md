@@ -230,5 +230,9 @@ narradora), a geração foi dividida e executada no Kaggle:
 
 ## Licença
 
-A definir. Enquanto não houver um arquivo de licença, todos os direitos são
-reservados aos autores.
+Este projeto é distribuído sob a [licença MIT](LICENSE) — uso, cópia,
+modificação e distribuição livres, inclusive para fins comerciais, mantendo o
+aviso de copyright.
+
+*(Componentes de terceiros mantêm suas próprias licenças: fonte Barlow em OFL,
+Kokoro em Apache 2.0 e Qwen3-TTS conforme a licença do projeto original.)*
